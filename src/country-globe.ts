@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import $ from "jquery";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls"
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import TWEEN from '@tweenjs/tween.js';
@@ -26,6 +25,7 @@ export default class CountryGlobe {
   private resolution = '10m'
   private countryObjects = [] as THREE.Object3D[];
   private countryData: any;
+  private countryList: Promise<string[]>;
 
   private orbitCoords = new THREE.Spherical(75, Math.PI/2, 0);
 
@@ -84,14 +84,14 @@ export default class CountryGlobe {
     this.scene.add(this.camera);
 
     //this.container.addEventListener('mousemove', this.onMouseMove.bind(this) as any);
-    this.renderer.domElement.addEventListener('mousedown', this.onMouseDown.bind(this) as any);
+    this.renderer.domElement.addEventListener('pointerdown', this.onPointerDown.bind(this));
     //this.container.addEventListener('mouseup', this.onMouseUp.bind(this) as any);
     //this.container.addEventListener('DOMMouseScroll', this.onMouseWheel.bind(this) as any);
     this.container.addEventListener('keypress', this.onKeypres.bind(this) as any);
 
     this.createProgressBar();
 
-    this.loadCountriesJson();
+    this.countryList = this.loadCountriesJson();
     this.render();
   }
 
@@ -199,9 +199,14 @@ export default class CountryGlobe {
     }
   }
 
-  private loadCountriesJson(){
-    console.log("Loading countries JSON");
-    $.getJSON(this.basePath + "resources/countries.json", this.loadCountriesJsonData.bind(this))
+  private async loadCountriesJson() {
+    const response = await fetch(this.basePath + "resources/countries.json");
+    if (!response.ok) {
+      throw new Error(`Failed to load countries (HTTP ${response.status})`);
+    }
+    const data = await response.json();
+    this.loadCountriesJsonData(data);
+    return Object.keys(data);
   }
 
   private render() {
@@ -247,7 +252,7 @@ export default class CountryGlobe {
     }
   }
 
-  private onMouseDown(evt: MouseEvent) {
+  private onPointerDown(evt: PointerEvent) {
     evt.preventDefault();
 
     let viewportOffset = this.renderer.domElement.getBoundingClientRect();
@@ -283,6 +288,7 @@ export default class CountryGlobe {
   }
 
   private orbitUpdateDone(){
+    this.camera.position.setFromSpherical(this.orbitCoords);
     this.orbitUpdate = false;
   }
 
@@ -291,19 +297,8 @@ export default class CountryGlobe {
     return deg * (Math.PI/180);
   }
 
-  private sleep(ms: number) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
-  private async waitForCountryDataLoad(resolve: any){
-    while(typeof this.countryData === "undefined"){
-      await this.sleep(100);
-    }
-    resolve(Object.keys(this.countryData));
-  }
-
-  public getCountryList(){
-    return new Promise(resolve => { this.waitForCountryDataLoad.bind(this)(resolve)});
+  public getCountryList() {
+    return this.countryList;
   }
 
   public async setOrbit(lat: number, lng: number, zoom: number){

@@ -1,6 +1,6 @@
-var $ = require("jquery");
 var fs = require('fs');
 var THREE = require('three');
+const { OBJExporter } = require('three/examples/jsm/exporters/OBJExporter.js');
 var radius = 5;
 
 function getVertex(longitude, latitude){
@@ -27,11 +27,8 @@ function exportGeoJsonData(data, folderName){
         }
         for (let entry of coordinates) {
           for (let entry2 of entry) {
-            const geometry = new THREE.Geometry();
-            for (let entry3 of entry2) {
-              const vertex = getVertex(entry3[0], entry3[1]);
-              geometry.vertices.push(vertex);
-            }
+            const vertices = entry2.map(([lng, lat]) => getVertex(lng, lat));
+            const geometry = new THREE.BufferGeometry().setFromPoints(vertices);
             const material = new THREE.LineBasicMaterial( {
               color: 0xffffff,
               linewidth: 1,
@@ -44,7 +41,6 @@ function exportGeoJsonData(data, folderName){
             outObject3d.add(mesh);
           }
         }
-        const OBJExporter = require('three-obj-exporter');
         const exporter = new OBJExporter();
         const result = exporter.parse(outObject3d);
         let resultFixed = "";
