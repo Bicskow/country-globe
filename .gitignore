@@ -1,6 +1,7 @@
 /dist/country-globe.js
 /dist/country-globe.d.ts
 /dist/country-globe-node.js
+/dist/country-globe-node.js.LICENSE.txt
 /.vscode
 /node_modules
 /geo-countries-master
