@@ -1,78 +1,41 @@
-var fs = require('fs');
-var THREE = require('three');
-const { OBJExporter } = require('three/examples/jsm/exporters/OBJExporter.js');
-var radius = 5;
+const fs = require('node:fs');
+const path = require('node:path');
+const { countriesFor, position, resolutions } = require('./country-geometry');
 
-function getVertex(longitude, latitude){
-    const lambda = longitude * Math.PI / 180;
-    const phi = latitude * Math.PI / 180;
-    return new THREE.Vector3(
-      radius * Math.cos(phi) * Math.cos(-lambda),
-      radius * Math.sin(phi),
-      radius * Math.cos(phi) * Math.sin(-lambda)
-    );
-  }
-
-function exportGeoJsonData(data, folderName){
-    for (let feature of data["features"]) {
-      let geomType = feature["geometry"]["type"]
-      let countryName = feature["properties"]["admin"] || feature["properties"]["ADMIN"];
-      let outObject3d = new THREE.Object3D();
-      let counter = 0;
-      console.log(countryName);
-      if(countryName == "Hungary" || true){
-        let coordinates = feature["geometry"]["coordinates"];
-        if(geomType === "Polygon"){
-          coordinates = [feature["geometry"]["coordinates"]];
-        }
-        for (let entry of coordinates) {
-          for (let entry2 of entry) {
-            const vertices = entry2.map(([lng, lat]) => getVertex(lng, lat));
-            const geometry = new THREE.BufferGeometry().setFromPoints(vertices);
-            const material = new THREE.LineBasicMaterial( {
-              color: 0xffffff,
-              linewidth: 1,
-              linecap: 'butt', //ignored by WebGLRenderer
-              linejoin:  'round' //ignored by WebGLRenderer
-            } );
-            const mesh = new THREE.Line(geometry, material);
-            mesh.name = counter + "_" + countryName;
-            counter++;
-            outObject3d.add(mesh);
-          }
-        }
-        const exporter = new OBJExporter();
-        const result = exporter.parse(outObject3d);
-        let resultFixed = "";
-        let lines = result.trim().split("\n");
-        for(var i = 0; i < lines.length; i++){
-          if(lines[i].startsWith('l')){
-            vcs = lines[i].trim().split(' ');
-            let fixedLine = vcs[0] + " " + vcs[1];
-            for(var k = 2; k < vcs.length; k++){
-              if(k != (vcs.length - 1)){ 
-                fixedLine += " " + vcs[k] + " " + vcs[k];
-              } else {
-                fixedLine += " " + vcs[k].trim() + " " + vcs[1];
-              }
-            }
-            resultFixed += fixedLine + "\n";
-          } else {
-            resultFixed += lines[i] + "\n";
-          }
-        }
-        fs.writeFileSync(`./flatobj/${folderName}/${countryName}.obj`, resultFixed);
+function outline(name, polygons) {
+  const lines = [];
+  let object = 0;
+  let index = 1;
+  for (const polygon of polygons) {
+    for (const ring of polygon) {
+      lines.push(`o ${object++}_${name}`);
+      const first = index;
+      for (const point of ring) {
+        lines.push(
+          'v ' +
+            position(point)
+              .map(Math.fround)
+              .join(' '),
+        );
+        index++;
       }
+      // Preserve the project's paired border indices and close each ring independently.
+      const indices = [first];
+      for (let i = first + 1; i < index - 1; i++) indices.push(i, i);
+      indices.push(index - 1, first);
+      lines.push('l ' + indices.join(' '));
     }
   }
-
-function exportGeoJson(folderName){
-    let rawdata = fs.readFileSync(`./geojson-regions/countries/${folderName}/all.geojson`);
-    let data = JSON.parse(rawdata);
-    exportGeoJsonData(data, folderName);
+  return lines.join('\n') + '\n';
 }
 
-console.log("hello");
-exportGeoJson('110m');
-exportGeoJson('50m');
-exportGeoJson('10m');
+// Validate every input before overwriting any previous outlines.
+const outputs = resolutions.map(resolution => [resolution, countriesFor(resolution)]);
+for (const [resolution, files] of outputs) {
+  const folder = path.join('flatobj', resolution);
+  fs.mkdirSync(folder, { recursive: true });
+  for (const [name, polygons] of files) {
+    fs.writeFileSync(path.join(folder, name + '.obj'), outline(name, polygons));
+  }
+  console.log(`${folder}: ${files.size} outlines`);
+}

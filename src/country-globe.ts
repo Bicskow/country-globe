@@ -21,6 +21,8 @@ export default class CountryGlobe {
   private mouseY: number = 0;
   private controls: OrbitControls;
   private highlightedCountry: string = "";
+  private locator = document.createElement('canvas');
+  private locatorTarget = "";
 
   private resolution = '10m'
   private countryObjects = [] as THREE.Object3D[];
@@ -48,7 +50,18 @@ export default class CountryGlobe {
     this.controls.addEventListener("change", () => {
       let zoom = this.controls.target.distanceTo( this.controls.object.position )
       this.controls.rotateSpeed = zoom/150.0;
+      // Very small islands need a close-up. Keep the near plane in front
+      // of the surface, then restore normal depth precision when zooming out.
+      const altitude = zoom - this.radius;
+      if (altitude < 0.5) this.controls.rotateSpeed *= altitude / 0.5;
+      const near = Math.min(0.1, Math.max(0.0001, altitude / 4));
+      if (this.camera.near !== near) {
+        this.camera.near = near;
+        this.camera.updateProjectionMatrix();
+      }
     })
+
+    this.controls.addEventListener('start', () => this.locator.remove());
 
     this.renderer.setClearColor('#050505');
     this.renderer.setSize(this.container.clientWidth , this.container.clientHeight);
@@ -287,9 +300,39 @@ export default class CountryGlobe {
     }
   }
 
+  // Capture the surrounding region once, without another WebGL context
+  // or a second render pass on every frame.
+  private showLocator() {
+    const context = this.locator.getContext('2d');
+    if (!context) return;
+    const regional = new THREE.PerspectiveCamera(10, 1, 0.1, 100);
+    regional.position.copy(this.camera.position).setLength(44);
+    regional.lookAt(this.scene.position);
+    this.renderer.render(this.scene, regional);
+
+    this.locator.width = this.locator.height = 256;
+    this.locator.style.cssText = 'position:absolute;top:3%;right:3%;width:23%;border:2px solid white;' +
+      'border-radius:50%;box-shadow:0 1px 5px #0006;pointer-events:none';
+    this.locator.setAttribute('aria-label', this.locatorTarget + ' in its surrounding region');
+    context.drawImage(this.renderer.domElement, 0, 0, 256, 256);
+    context.beginPath();
+    context.arc(128, 128, 9, 0, 2 * Math.PI);
+    context.fillStyle = '#cf0513';
+    context.fill();
+    context.lineWidth = 4;
+    context.strokeStyle = '#fff';
+    context.stroke();
+    this.container.appendChild(this.locator);
+    this.renderer.render(this.scene, this.camera);
+  }
+
   private orbitUpdateDone(){
     this.camera.position.setFromSpherical(this.orbitCoords);
     this.orbitUpdate = false;
+    if (this.locatorTarget && this.locatorTarget === this.highlightedCountry) {
+      this.camera.lookAt(this.scene.position);
+      this.showLocator();
+    }
   }
 
   private degrees_to_radians(deg: number)
@@ -302,6 +345,9 @@ export default class CountryGlobe {
   }
 
   public async setOrbit(lat: number, lng: number, zoom: number){
+    this.locator.remove();
+    this.locatorTarget = "";
+    this.controls.minDistance = 5.5;
     this.orbitUpdate = true;
     let sp2 = new THREE.Spherical(zoom, this.degrees_to_radians((lat * -1) + 90) , this.degrees_to_radians(lng + 90)); 
     let sp1 = new THREE.Spherical(75, (sp2.phi + this.orbitCoords.phi)/2, (sp2.theta + this.orbitCoords.theta)/2);
@@ -314,12 +360,16 @@ export default class CountryGlobe {
   }
 
   public zoomToCountry(country: string){
-    console.log(this.countryData[country]['lat']);
-    console.log(this.countryData[country]['lng']);
-    this.setOrbit(this.countryData[country]['lat'],this.countryData[country]['lng'],this.countryData[country]['zoom']);
+    const data = this.countryData[country];
+    this.setOrbit(data.lat, data.lng, data.zoom);
+    if (data.locator) {
+      this.locatorTarget = country;
+      this.controls.minDistance = Math.min(5.5, data.zoom);
+    }
   }
 
   public removeCountryHighlight(){
+    this.locator.remove();
     if(this.highlightedCountry){
       for(let object of this.countryObjects){
         if(object.name === this.highlightedCountry){

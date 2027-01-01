@@ -17,6 +17,11 @@
     "webpack-cli": "^6.0.1"
   },
   "scripts": {
+    "test": "node --test",
+    "generate:flat": "node src/country-obj-generator.js",
+    "generate:meshes": "node src/country-mesh-generator.js",
+    "update:globe": "node src/update-boundaries.js && npm run generate:meshes",
+    "generate:metadata": "node src/country-json-generator.js",
     "clean": "del /F /Q dist\\*",
     "format": "prettier --write \"src/**/*.ts\" \"src/**/*.js\"",
     "lint": "tslint -p tsconfig.json",

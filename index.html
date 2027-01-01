@@ -35,7 +35,8 @@
     <script src="/dist/country-globe-web.js"></script>
     <script>
         var container = document.getElementById('globe');
-        var cg = new CountryGlobe(container);
+        var preview = new URLSearchParams(location.search).get('mesh') === 'js';
+        var cg = new CountryGlobe(container, preview ? 'generated/' : '');
         var old_selection;
         container.addEventListener("country_selected",function (e) { 
           document.getElementById('selected_country').value  = e.detail;
