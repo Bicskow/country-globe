@@ -89,7 +89,13 @@ test('the preview exports all islands with global indices and leaves the Blender
   assert.equal(faces.length, 2);
   assert.match(faces[1], /^f( ([456])\/\/\2){3}$/);
   const generated = JSON.parse(read('generated/resources/countries.json'));
-  assert.deepEqual(generated['Test Islands'], { ...JSON.parse(metadata)['Test Islands'], adm0_a3: 'TST' });
+  assert.deepEqual(generated['Test Islands'], {
+    fileName: 'Test Islands.obj',
+    adm0_a3: 'TST',
+    '10m': true,
+    '50m': true,
+    '110m': true,
+  });
   assert.equal(read('3dobj/10m/Test Islands.obj'), 'original');
   assert.equal(read('resources/countries.json'), metadata);
 });
@@ -104,7 +110,8 @@ test('upstream additions and removals sync while existing settings survive repea
     zoom: 31,
     color: '#e7e7e7',
     '10m': true,
-    '50m': false,
+    '50m': true,
+    '110m': true,
     custom: 'keep',
   };
   write('resources/countries.json', JSON.stringify({ Old: old, Gone: { fileName: 'Gone.obj' } }));
@@ -269,4 +276,29 @@ test('publish validates the whole preview before replacing the default globe', t
     assert.equal(read(obj), read('generated/' + obj));
     assert.throws(() => read(`3dobj/${scale}/Old.obj`), { code: 'ENOENT' });
   }
+});
+
+test('publish follows changes in coarse mesh availability while preserving camera and color', t => {
+  const { write, read, run } = workspace(t);
+  const island = {
+    properties: { admin: 'Island', adm0_a3: 'ISL' },
+    geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [0, 1], [0, 0]]] },
+  };
+  const mainland = { ...island, properties: { admin: 'Mainland', adm0_a3: 'MLD' } };
+  const existing = {
+    adm0_a3: 'ISL', fileName: 'Island.obj', color: '#123456', lat: 1, lng: 2, zoom: 11,
+    '10m': true, '50m': true, '110m': false,
+  };
+  write('resources/countries.json', JSON.stringify({ Island: existing }));
+  write('3dobj/50m/Island.obj', 'old');
+  for (const scale of ['10m', '50m', '110m']) {
+    const features = scale === '50m' ? [mainland] : [mainland, island];
+    write(`vendor/geojson-regions/static/countries/${scale}/all.geojson`, JSON.stringify({ features }));
+  }
+  run('country-mesh-generator.js');
+  run('publish-globe.js');
+  const published = JSON.parse(read('resources/countries.json'));
+  assert.deepEqual(published.Island, { ...existing, '50m': false, '110m': true });
+  assert.throws(() => read('3dobj/50m/Island.obj'), { code: 'ENOENT' });
+  assert.match(read('3dobj/110m/Island.obj'), /^mtllib Island.mtl/);
 });
