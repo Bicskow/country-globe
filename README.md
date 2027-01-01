@@ -24,59 +24,28 @@ The project uses ThreeJS/WebGL for 3D rendering
 - Rotate and zoom with mouse
 - Detect which country is clicked by the user
 
-## Generate and compare the JavaScript meshes
+## Globe modes
 
-With Git and Node.js 20 installed, run the following from the project root.
+With Git, Node.js 20 and Python 3 installed, run these commands from the project root.
 
 ```sh
 git submodule update --init -- vendor/geojson-regions
 npm ci
-npm run generate:meshes
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Compare the [JavaScript preview](http://127.0.0.1:8000/?mesh=js) with the
-[original Blender meshes](http://127.0.0.1:8000/). Both views use 10m boundaries.
-The preview writes all three resolutions to `generated/3dobj/` and metadata
-to `generated/resources/countries.json`. Git ignores these outputs.
+Keep the server running and use a second terminal for the commands below.
 
-The [GeoJSON Regions](https://github.com/AshKyd/geojson-regions) submodule
-pins the boundary revision used for the checked-in outlines. If you cloned
-with `git clone --recurse-submodules`, you can skip the first command.
-Both generators read the default 10m, 50m and 110m files from
-`vendor/geojson-regions/static/countries/<scale>/all.geojson.br` with an
-uncompressed `all.geojson` fallback. Once initialized, the submodule works offline.
+| Mode | How to use it |
+| --- | --- |
+| [Default globe](http://127.0.0.1:8000/) | View the published meshes in `3dobj/` with settings from `resources/countries.json`. |
+| [JavaScript preview](http://127.0.0.1:8000/?mesh=js) | Run `npm run generate:meshes` to rebuild all three resolutions in `generated/` from the local GeoJSON Regions submodule. Open the preview to compare it with the default globe. |
+| Update | Run `npm run update:globe` to fetch the latest boundaries and rebuild the preview. The generator matches countries by `adm0_a3` so renamed countries keep their colors and camera settings. |
+| Publish | After reviewing the preview, run `npm run publish:globe` to validate it, replace the default meshes and metadata, and remove obsolete meshes. Commit the published files and any updated submodule reference. |
+| Blender outlines | Run `npm run generate:flat` to write outlines to `flatobj/` for Blender. |
+| Blender metadata | After exporting meshes from Blender to `3dobj/`, run `npm run generate:metadata` to update the available resolutions for each existing country. |
 
-Run `npm run update:globe` to fetch the latest upstream revision and rebuild
-the preview. To keep the update, run `npm run generate:flat` and commit
-the changed `vendor/geojson-regions` reference alongside the updated outlines.
-
-The 10m dataset determines preview membership. Each refresh removes obsolete
-preview entries and meshes. The generator matches settings by Natural Earth’s
-`adm0_a3` code. When the upstream name changes, the preview uses the new name
-for the country list and OBJ filename while keeping the saved camera and color
-settings. Existing entries in `resources/countries.json` take priority, followed
-by saved preview entries. Their settings remain intact,
-even if adjacent countries already share a color.
-
-For new entries only, the generator chooses a color distinct from neighbors
-across the three resolutions. It fits the camera to the outline, prioritizing
-the main landmass for widely dispersed islands. Selecting a new entry from the
-list also shows its location on a regional map.
-
-The generator reads GeoJSON directly, keeping islands and holes grouped by
-polygon. It projects each polygon onto a local plane for Three.js triangulation,
-then subdivides long edges on the sphere and checks each triangle against the
-ocean radius. The projection requires each polygon to fit in a hemisphere.
-Run `npm test` to exercise the generators with small fixtures.
-
-## Regenerating the Blender inputs
-
-Run `npm run generate:flat` to write the outlines under `flatobj/<scale>/`.
-The original globe loads meshes from `3dobj/`. After exporting those separately
-with Blender, run `npm run generate:metadata` to refresh resolution flags in
-`resources/countries.json`. This preserves colors, camera settings and the curated
-country list. This separate Blender workflow leaves the JavaScript preview alone.
+Run `npm test` to check the generators and publishing workflow.
 
 ## License
 

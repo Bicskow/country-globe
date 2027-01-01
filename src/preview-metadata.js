@@ -148,8 +148,10 @@ function previewMetadata(layers, codesByName, original, previous = {}) {
         color: chooseColor(adjacent, result),
         locator: true,
       };
-      for (const resolution of resolutions) result[name][resolution] = layers.get(resolution).has(name);
     }
+  }
+  for (const name of names) {
+    for (const resolution of resolutions) result[name][resolution] = layers.get(resolution).has(name);
   }
   return Object.fromEntries(names.map(name => [name, result[name]]));
 }

@@ -87,4 +87,6 @@ function generateMeshes({ layers, codesByName }) {
   }
 }
 
-generateMeshes(readLayers());
+if (require.main === module) generateMeshes(readLayers());
+
+module.exports = { exportCountry };
