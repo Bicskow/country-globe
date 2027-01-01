@@ -33,8 +33,8 @@ test('flat generation reads both formats, preserves filenames and separates ring
     geometry: { type: 'MultiPolygon', coordinates: [[ring], [ring]] },
   };
   const compressed = brotliCompressSync(JSON.stringify({ features: [feature] }));
-  for (const scale of ['10m', '50m']) write(`geojson-regions/countries/${scale}/all.geojson.br`, compressed);
-  const plain = 'geojson-regions/countries/110m/all.geojson';
+  for (const scale of ['10m', '50m']) write(`vendor/geojson-regions/static/countries/${scale}/all.geojson.br`, compressed);
+  const plain = 'vendor/geojson-regions/static/countries/110m/all.geojson';
   const polygon = { properties: { ADMIN: 'Example' }, geometry: { type: 'Polygon', coordinates: [ring] } };
   write(plain, JSON.stringify({ features: [polygon] }));
   run('country-obj-generator.js');
@@ -77,7 +77,7 @@ test('the preview exports all islands with global indices and leaves the Blender
     geometry: { type: 'MultiPolygon', coordinates: [[island], [shifted]] },
   };
   for (const scale of ['10m', '50m', '110m']) {
-    write(`geojson-regions/countries/${scale}/all.geojson`, JSON.stringify({ features: [feature] }));
+    write(`vendor/geojson-regions/static/countries/${scale}/all.geojson`, JSON.stringify({ features: [feature] }));
   }
   const metadata = JSON.stringify({ 'Test Islands': { fileName: 'Test Islands.obj', '10m': false } });
   write('resources/countries.json', metadata);
@@ -123,7 +123,7 @@ test('upstream additions and removals sync while existing settings survive repea
           ],
         },
       }));
-      write(`geojson-regions/countries/${scale}/all.geojson`, JSON.stringify({ features }));
+      write(`vendor/geojson-regions/static/countries/${scale}/all.geojson`, JSON.stringify({ features }));
     }
     run('country-mesh-generator.js');
     return JSON.parse(read('generated/resources/countries.json'));

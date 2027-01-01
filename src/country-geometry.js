@@ -15,7 +15,7 @@ const legacyNames = new Map([
 ]);
 
 function readFeatures(resolution) {
-  const file = path.join('geojson-regions', 'countries', resolution, 'all.geojson');
+  const file = path.join('vendor', 'geojson-regions', 'static', 'countries', resolution, 'all.geojson');
   const data = fs.existsSync(file + '.br')
     ? brotliDecompressSync(fs.readFileSync(file + '.br'))
     : fs.readFileSync(file);

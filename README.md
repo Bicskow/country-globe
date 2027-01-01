@@ -29,8 +29,9 @@ The project uses ThreeJS/WebGL for 3D rendering
 With Git and Node.js 20 installed, run the following from the project root.
 
 ```sh
+git submodule update --init -- vendor/geojson-regions
 npm ci
-npm run update:globe
+npm run generate:meshes
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -39,12 +40,16 @@ Compare the [JavaScript preview](http://127.0.0.1:8000/?mesh=js) with the
 The preview writes all three resolutions to `generated/3dobj/` and metadata
 to `generated/resources/countries.json`. Git ignores these outputs.
 
-Run `npm run update:globe` whenever you want newer boundaries. It downloads
-the default 10m, 50m and 110m files from one revision of
-[GeoJSON Regions](https://github.com/AshKyd/geojson-regions/tree/main/static/countries)
-and regenerates the preview. For an offline rebuild, use `npm run generate:meshes`.
-Both mesh generators read `geojson-regions/countries/<scale>/all.geojson.br`
-with an uncompressed `all.geojson` fallback.
+The [GeoJSON Regions](https://github.com/AshKyd/geojson-regions) submodule
+pins the boundary revision used for the checked-in outlines. If you cloned
+with `git clone --recurse-submodules`, you can skip the first command.
+Both generators read the default 10m, 50m and 110m files from
+`vendor/geojson-regions/static/countries/<scale>/all.geojson.br` with an
+uncompressed `all.geojson` fallback. Once initialized, the submodule works offline.
+
+Run `npm run update:globe` to fetch the latest upstream revision and rebuild
+the preview. To keep the update, run `npm run generate:flat` and commit
+the changed `vendor/geojson-regions` reference alongside the updated outlines.
 
 The 10m dataset determines preview membership. Each refresh removes obsolete
 preview entries and meshes. Known renames use Natural Earth’s `adm0_a3` codes
