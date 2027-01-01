@@ -112,19 +112,37 @@ function framing(polygons) {
   return { lat, lng, zoom: Math.min(75, radius + Math.max(0.001, distance)) };
 }
 
-function previewMetadata(layers, existing) {
+function settingsByCode(metadata, codesByName) {
+  const settings = new Map();
+  for (const [name, entry] of Object.entries(metadata)) {
+    // Older metadata only had display names.
+    const code = entry.adm0_a3 || codesByName.get(name);
+    if (code) settings.set(code, entry);
+  }
+  return settings;
+}
+
+function previewMetadata(layers, codesByName, original, previous = {}) {
+  const curated = settingsByCode(original, codesByName);
+  const saved = settingsByCode(previous, codesByName);
   const detailed = layers.get('10m');
   const names = [...detailed.keys()].sort();
   const result = Object.create(null);
   const neighbors = new Map();
   for (const name of names) {
-    if (Object.hasOwn(existing, name)) result[name] = existing[name];
-    else neighbors.set(name, new Set());
+    const code = codesByName.get(name);
+    const existing = curated.get(code) || saved.get(code);
+    if (existing) {
+      result[name] = { ...existing, adm0_a3: code, fileName: name + '.obj' };
+    } else {
+      neighbors.set(name, new Set());
+    }
   }
   if (neighbors.size) {
     for (const countries of layers.values()) findNeighbors(countries, neighbors);
     for (const [name, adjacent] of neighbors) {
       result[name] = {
+        adm0_a3: codesByName.get(name),
         fileName: name + '.obj',
         ...framing(detailed.get(name)),
         color: chooseColor(adjacent, result),

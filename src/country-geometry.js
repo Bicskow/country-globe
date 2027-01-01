@@ -2,18 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { brotliDecompressSync } = require('node:zlib');
 
-// Keep filenames compatible with the existing Blender meshes and country metadata.
-const legacyNames = new Map([
-  ['COG', 'Republic of Congo'],
-  ['CPV', 'Cape Verde'],
-  ['CZE', 'Czech Republic'],
-  ['GNB', 'Guinea Bissau'],
-  ['MKD', 'Macedonia'],
-  ['SGS', 'South Georgia and South Sandwich Islands'],
-  ['STP', 'Sao Tome and Principe'],
-  ['SWZ', 'Swaziland'],
-]);
-
 function readFeatures(resolution) {
   const file = path.join('vendor', 'geojson-regions', 'static', 'countries', resolution, 'all.geojson');
   const data = fs.existsSync(file + '.br')
@@ -63,14 +51,21 @@ function polygonsFor(name, geometry) {
   return polygons;
 }
 
-function countriesFor(resolution) {
+function countriesFor(resolution, namesByCode, codesByName) {
   const countries = new Map();
   for (const { properties, geometry } of readFeatures(resolution)) {
     const code = properties.adm0_a3 || properties.ADM0_A3;
-    const name = legacyNames.get(code) || properties.admin || properties.ADMIN;
-    if (typeof name !== 'string' || !name.trim() || /[/\\\r\n]/.test(name) || countries.has(name)) {
+    // Use the most detailed layer's name even if a coarser layer uses an older spelling.
+    const name = namesByCode.get(code) || properties.admin || properties.ADMIN;
+    const conflictingName = codesByName.has(name) && codesByName.get(name) !== code;
+    if (typeof name !== 'string' || !name.trim() || /[/\\\r\n]/.test(name) || conflictingName) {
       throw new Error(`Invalid or duplicate country name in ${resolution}: ${name}`);
     }
+    if (typeof code !== 'string' || !code.trim() || countries.has(name)) {
+      throw new Error(`Invalid or duplicate adm0_a3 in ${resolution}: ${code}`);
+    }
+    namesByCode.set(code, name);
+    codesByName.set(name, code);
     countries.set(name, polygonsFor(name, geometry));
   }
   return countries;
@@ -78,4 +73,14 @@ function countriesFor(resolution) {
 
 const resolutions = ['10m', '50m', '110m'];
 
-module.exports = { countriesFor, position, radius, resolutions };
+function readLayers() {
+  const namesByCode = new Map();
+  const codesByName = new Map();
+  const layers = new Map();
+  for (const scale of resolutions) {
+    layers.set(scale, countriesFor(scale, namesByCode, codesByName));
+  }
+  return { layers, codesByName };
+}
+
+module.exports = { readLayers, position, radius, resolutions };

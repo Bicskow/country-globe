@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { countriesFor, radius, resolutions } = require('./country-geometry');
+const { readLayers, radius } = require('./country-geometry');
 const { previewMetadata } = require('./preview-metadata');
 const { mesh } = require('./spherical-mesh');
 
@@ -40,11 +40,11 @@ function exportCountry(name, polygons, stats) {
   return lines.join('\n') + '\n';
 }
 
-function generateMeshes(layers) {
+function generateMeshes({ layers, codesByName }) {
   const file = path.join(root, 'resources', 'countries.json');
   const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   const original = JSON.parse(fs.readFileSync('resources/countries.json', 'utf8'));
-  const metadata = previewMetadata(layers, { ...previous, ...original });
+  const metadata = previewMetadata(layers, codesByName, original, previous);
 
   // Finish all triangulation before publishing any replacements.
   fs.mkdirSync(root, { recursive: true });
@@ -87,4 +87,4 @@ function generateMeshes(layers) {
   }
 }
 
-generateMeshes(new Map(resolutions.map(scale => [scale, countriesFor(scale)])));
+generateMeshes(readLayers());

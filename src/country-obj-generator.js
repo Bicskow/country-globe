@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { countriesFor, position, resolutions } = require('./country-geometry');
+const { readLayers, position } = require('./country-geometry');
 
 function outline(name, polygons) {
   const lines = [];
@@ -30,8 +30,8 @@ function outline(name, polygons) {
 }
 
 // Validate every input before overwriting any previous outlines.
-const outputs = resolutions.map(resolution => [resolution, countriesFor(resolution)]);
-for (const [resolution, files] of outputs) {
+const { layers } = readLayers();
+for (const [resolution, files] of layers) {
   const folder = path.join('flatobj', resolution);
   fs.mkdirSync(folder, { recursive: true });
   for (const [name, polygons] of files) {

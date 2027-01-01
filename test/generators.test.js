@@ -20,7 +20,7 @@ function workspace(t) {
   };
 }
 
-test('flat generation reads both formats, preserves filenames and separates rings', t => {
+test('flat generation reads both formats, uses upstream names and separates rings', t => {
   const { write, read, run } = workspace(t);
   const ring = [
     [0, 0],
@@ -35,19 +35,19 @@ test('flat generation reads both formats, preserves filenames and separates ring
   const compressed = brotliCompressSync(JSON.stringify({ features: [feature] }));
   for (const scale of ['10m', '50m']) write(`vendor/geojson-regions/static/countries/${scale}/all.geojson.br`, compressed);
   const plain = 'vendor/geojson-regions/static/countries/110m/all.geojson';
-  const polygon = { properties: { ADMIN: 'Example' }, geometry: { type: 'Polygon', coordinates: [ring] } };
+  const polygon = { properties: { ADMIN: 'Example', ADM0_A3: 'EXA' }, geometry: { type: 'Polygon', coordinates: [ring] } };
   write(plain, JSON.stringify({ features: [polygon] }));
   run('country-obj-generator.js');
 
-  const obj = read('flatobj/10m/Czech Republic.obj');
-  assert.equal(obj, read('flatobj/50m/Czech Republic.obj'));
+  const obj = read('flatobj/10m/Czechia.obj');
+  assert.equal(obj, read('flatobj/50m/Czechia.obj'));
   assert.deepEqual(obj.match(/^l .+$/gm), ['l 1 2 2 3 3 4 1', 'l 5 6 6 7 7 8 5']);
   assert.match(read('flatobj/110m/Example.obj'), /^o 0_Example\nv 5 0 0\n/);
 
-  write('flatobj/10m/Czech Republic.obj', 'previous output');
+  write('flatobj/10m/Czechia.obj', 'previous output');
   write(plain, JSON.stringify({ features: [polygon, polygon] }));
-  assert.throws(() => run('country-obj-generator.js'), /duplicate country name/);
-  assert.equal(read('flatobj/10m/Czech Republic.obj'), 'previous output');
+  assert.throws(() => run('country-obj-generator.js'), /duplicate adm0_a3/);
+  assert.equal(read('flatobj/10m/Czechia.obj'), 'previous output');
 });
 
 test('metadata follows exported meshes without resetting settings or adding excluded countries', t => {
@@ -73,7 +73,7 @@ test('the preview exports all islands with global indices and leaves the Blender
   ];
   const shifted = island.map(([x, y]) => [x + 4, y]);
   const feature = {
-    properties: { admin: 'Test Islands' },
+    properties: { admin: 'Test Islands', adm0_a3: 'TST' },
     geometry: { type: 'MultiPolygon', coordinates: [[island], [shifted]] },
   };
   for (const scale of ['10m', '50m', '110m']) {
@@ -88,7 +88,8 @@ test('the preview exports all islands with global indices and leaves the Blender
   const faces = obj.match(/^f .+$/gm);
   assert.equal(faces.length, 2);
   assert.match(faces[1], /^f( ([456])\/\/\2){3}$/);
-  assert.deepEqual(JSON.parse(read('generated/resources/countries.json')), JSON.parse(metadata));
+  const generated = JSON.parse(read('generated/resources/countries.json'));
+  assert.deepEqual(generated['Test Islands'], { ...JSON.parse(metadata)['Test Islands'], adm0_a3: 'TST' });
   assert.equal(read('3dobj/10m/Test Islands.obj'), 'original');
   assert.equal(read('resources/countries.json'), metadata);
 });
@@ -96,6 +97,7 @@ test('the preview exports all islands with global indices and leaves the Blender
 test('upstream additions and removals sync while existing settings survive repeated runs', t => {
   const { write, read, run } = workspace(t);
   const old = {
+    adm0_a3: 'OLD',
     fileName: 'Old.obj',
     lat: 12,
     lng: 23,
@@ -109,7 +111,7 @@ test('upstream additions and removals sync while existing settings survive repea
   function update(names) {
     for (const scale of ['10m', '50m', '110m']) {
       const features = names.map((admin, i) => ({
-        properties: { admin },
+        properties: { admin, adm0_a3: ['OLD', 'NEW', 'ADD'][i] },
         geometry: {
           type: 'Polygon',
           coordinates: [
@@ -142,7 +144,13 @@ test('upstream additions and removals sync while existing settings survive repea
   write('generated/resources/countries.json', JSON.stringify(first));
   const next = update(['Old', 'New']);
   assert.deepEqual(next, { Old: old, New: first.New });
+  const renamed = update(['Renamed', 'New Name']);
+  assert.deepEqual(renamed.Renamed, { ...old, fileName: 'Renamed.obj' });
+  assert.deepEqual(renamed['New Name'], { ...first.New, fileName: 'New Name.obj' });
+  assert.equal(first.New.adm0_a3, 'NEW');
   for (const scale of ['10m', '50m', '110m']) {
+    assert.match(read(`generated/3dobj/${scale}/Renamed.obj`), /^mtllib Renamed\.mtl/);
+    assert.throws(() => read(`generated/3dobj/${scale}/Old.obj`), { code: 'ENOENT' });
     assert.throws(() => read(`generated/3dobj/${scale}/Another.obj`), { code: 'ENOENT' });
   }
 });
@@ -181,6 +189,7 @@ test('framing handles the date line and tiny islands, and colors respect enclave
       ['50m', new Map()],
       ['110m', new Map()],
     ]),
+    new Map([['Surrounding', 'SUR'], ['Tiny', 'TNY'], ['Date line', 'DAT']]),
     { Surrounding: { color: '#E7E7E7' } },
   );
   assert.notEqual(m.Tiny.color, m.Surrounding.color);
@@ -217,6 +226,6 @@ test('color selection detects partial borders even without matching vertices', (
     ['Added', added],
   ]);
   const layers = new Map(['10m', '50m', '110m'].map(scale => [scale, countries]));
-  const data = previewMetadata(layers, { Fixed: { color: '#E7E7E7' } });
+  const data = previewMetadata(layers, new Map([['Fixed', 'FIX'], ['Added', 'ADD']]), { Fixed: { color: '#E7E7E7' } });
   assert.notEqual(data.Added.color, data.Fixed.color);
 });

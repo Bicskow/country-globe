@@ -1,5 +1,6 @@
 {
     "Afghanistan": {
+        "adm0_a3": "AFG",
         "fileName": "Afghanistan.obj",
         "lat": 33,
         "lng": 65,
@@ -10,6 +11,7 @@
         "110m": true
     },
     "Akrotiri Sovereign Base Area": {
+        "adm0_a3": "WSB",
         "fileName": "Akrotiri Sovereign Base Area.obj",
         "lat": 35,
         "lng": 33,
@@ -20,6 +22,7 @@
         "110m": false
     },
     "Aland": {
+        "adm0_a3": "ALD",
         "fileName": "Aland.obj",
         "lat": 60.2991697,
         "lng": 19.9182768,
@@ -30,6 +33,7 @@
         "110m": false
     },
     "Albania": {
+        "adm0_a3": "ALB",
         "fileName": "Albania.obj",
         "lat": 41,
         "lng": 20,
@@ -40,6 +44,7 @@
         "110m": true
     },
     "Algeria": {
+        "adm0_a3": "DZA",
         "fileName": "Algeria.obj",
         "lat": 28,
         "lng": 3,
@@ -50,6 +55,7 @@
         "110m": true
     },
     "American Samoa": {
+        "adm0_a3": "ASM",
         "fileName": "American Samoa.obj",
         "lat": -14.33333333,
         "lng": -170,
@@ -60,6 +66,7 @@
         "110m": false
     },
     "Andorra": {
+        "adm0_a3": "AND",
         "fileName": "Andorra.obj",
         "lat": 42.5,
         "lng": 1.5,
@@ -70,6 +77,7 @@
         "110m": false
     },
     "Angola": {
+        "adm0_a3": "AGO",
         "fileName": "Angola.obj",
         "lat": -12.5,
         "lng": 18.5,
@@ -80,6 +88,7 @@
         "110m": true
     },
     "Anguilla": {
+        "adm0_a3": "AIA",
         "fileName": "Anguilla.obj",
         "lat": 18.25,
         "lng": -63.16666666,
@@ -90,6 +99,7 @@
         "110m": false
     },
     "Antarctica": {
+        "adm0_a3": "ATA",
         "fileName": "Antarctica.obj",
         "lat": -90,
         "lng": 0,
@@ -100,6 +110,7 @@
         "110m": true
     },
     "Antigua and Barbuda": {
+        "adm0_a3": "ATG",
         "fileName": "Antigua and Barbuda.obj",
         "lat": 17.05,
         "lng": -61.8,
@@ -110,6 +121,7 @@
         "110m": false
     },
     "Argentina": {
+        "adm0_a3": "ARG",
         "fileName": "Argentina.obj",
         "lat": -34,
         "lng": -64,
@@ -120,6 +132,7 @@
         "110m": true
     },
     "Armenia": {
+        "adm0_a3": "ARM",
         "fileName": "Armenia.obj",
         "lat": 40,
         "lng": 45,
@@ -130,6 +143,7 @@
         "110m": true
     },
     "Aruba": {
+        "adm0_a3": "ABW",
         "fileName": "Aruba.obj",
         "lat": 12.5,
         "lng": -69.96666666,
@@ -140,6 +154,7 @@
         "110m": false
     },
     "Ashmore and Cartier Islands": {
+        "adm0_a3": "ATC",
         "fileName": "Ashmore and Cartier Islands.obj",
         "lat": -12.2478378,
         "lng": 123.0507638,
@@ -150,6 +165,7 @@
         "110m": false
     },
     "Australia": {
+        "adm0_a3": "AUS",
         "fileName": "Australia.obj",
         "lat": -27,
         "lng": 133,
@@ -160,6 +176,7 @@
         "110m": true
     },
     "Austria": {
+        "adm0_a3": "AUT",
         "fileName": "Austria.obj",
         "lat": 47.33333333,
         "lng": 13.33333333,
@@ -170,6 +187,7 @@
         "110m": true
     },
     "Azerbaijan": {
+        "adm0_a3": "AZE",
         "fileName": "Azerbaijan.obj",
         "lat": 40.5,
         "lng": 47.5,
@@ -180,6 +198,7 @@
         "110m": true
     },
     "Bahrain": {
+        "adm0_a3": "BHR",
         "fileName": "Bahrain.obj",
         "lat": 26,
         "lng": 50.55,
@@ -190,6 +209,7 @@
         "110m": false
     },
     "Bajo Nuevo Bank (Petrel Is.)": {
+        "adm0_a3": "BJN",
         "fileName": "Bajo Nuevo Bank (Petrel Is.).obj",
         "lat": 15.794948635000056,
         "lng": -79.98928788999987,
@@ -200,6 +220,7 @@
         "110m": false
     },
     "Bangladesh": {
+        "adm0_a3": "BGD",
         "fileName": "Bangladesh.obj",
         "lat": 24,
         "lng": 90,
@@ -210,6 +231,7 @@
         "110m": true
     },
     "Barbados": {
+        "adm0_a3": "BRB",
         "fileName": "Barbados.obj",
         "lat": 13.16666666,
         "lng": -59.53333333,
@@ -220,6 +242,7 @@
         "110m": false
     },
     "Belarus": {
+        "adm0_a3": "BLR",
         "fileName": "Belarus.obj",
         "lat": 53,
         "lng": 28,
@@ -230,6 +253,7 @@
         "110m": true
     },
     "Belgium": {
+        "adm0_a3": "BEL",
         "fileName": "Belgium.obj",
         "lat": 50.83333333,
         "lng": 4,
@@ -240,6 +264,7 @@
         "110m": true
     },
     "Belize": {
+        "adm0_a3": "BLZ",
         "fileName": "Belize.obj",
         "lat": 17.25,
         "lng": -88.75,
@@ -250,6 +275,7 @@
         "110m": true
     },
     "Benin": {
+        "adm0_a3": "BEN",
         "fileName": "Benin.obj",
         "lat": 9.5,
         "lng": 2.25,
@@ -260,6 +286,7 @@
         "110m": true
     },
     "Bermuda": {
+        "adm0_a3": "BMU",
         "fileName": "Bermuda.obj",
         "lat": 32.33333333,
         "lng": -64.75,
@@ -270,6 +297,7 @@
         "110m": false
     },
     "Bhutan": {
+        "adm0_a3": "BTN",
         "fileName": "Bhutan.obj",
         "lat": 27.5,
         "lng": 90.5,
@@ -280,6 +308,7 @@
         "110m": true
     },
     "Bolivia": {
+        "adm0_a3": "BOL",
         "fileName": "Bolivia.obj",
         "lat": -17,
         "lng": -65,
@@ -290,6 +319,7 @@
         "110m": true
     },
     "Bosnia and Herzegovina": {
+        "adm0_a3": "BIH",
         "fileName": "Bosnia and Herzegovina.obj",
         "lat": 44,
         "lng": 18,
@@ -300,6 +330,7 @@
         "110m": true
     },
     "Botswana": {
+        "adm0_a3": "BWA",
         "fileName": "Botswana.obj",
         "lat": -22,
         "lng": 24,
@@ -310,6 +341,7 @@
         "110m": true
     },
     "Brazil": {
+        "adm0_a3": "BRA",
         "fileName": "Brazil.obj",
         "lat": -10,
         "lng": -55,
@@ -320,6 +352,7 @@
         "110m": true
     },
     "British Indian Ocean Territory": {
+        "adm0_a3": "IOT",
         "fileName": "British Indian Ocean Territory.obj",
         "lat": -6,
         "lng": 71.5,
@@ -330,6 +363,7 @@
         "110m": false
     },
     "British Virgin Islands": {
+        "adm0_a3": "VGB",
         "fileName": "British Virgin Islands.obj",
         "lat": 18.431383,
         "lng": -64.62305,
@@ -340,6 +374,7 @@
         "110m": false
     },
     "Brunei": {
+        "adm0_a3": "BRN",
         "fileName": "Brunei.obj",
         "lat": 4.5,
         "lng": 114.66666666,
@@ -350,6 +385,7 @@
         "110m": true
     },
     "Bulgaria": {
+        "adm0_a3": "BGR",
         "fileName": "Bulgaria.obj",
         "lat": 43,
         "lng": 25,
@@ -360,6 +396,7 @@
         "110m": true
     },
     "Burkina Faso": {
+        "adm0_a3": "BFA",
         "fileName": "Burkina Faso.obj",
         "lat": 13,
         "lng": -2,
@@ -370,6 +407,7 @@
         "110m": true
     },
     "Burundi": {
+        "adm0_a3": "BDI",
         "fileName": "Burundi.obj",
         "lat": -3.5,
         "lng": 30,
@@ -380,6 +418,7 @@
         "110m": true
     },
     "Cambodia": {
+        "adm0_a3": "KHM",
         "fileName": "Cambodia.obj",
         "lat": 13,
         "lng": 105,
@@ -390,6 +429,7 @@
         "110m": true
     },
     "Cameroon": {
+        "adm0_a3": "CMR",
         "fileName": "Cameroon.obj",
         "lat": 6,
         "lng": 12,
@@ -400,6 +440,7 @@
         "110m": true
     },
     "Canada": {
+        "adm0_a3": "CAN",
         "fileName": "Canada.obj",
         "lat": 60,
         "lng": -95,
@@ -409,8 +450,9 @@
         "50m": true,
         "110m": true
     },
-    "Cape Verde": {
-        "fileName": "Cape Verde.obj",
+    "Cabo Verde": {
+        "adm0_a3": "CPV",
+        "fileName": "Cabo Verde.obj",
         "lat": 16,
         "lng": -24,
         "zoom": 12,
@@ -420,6 +462,7 @@
         "110m": false
     },
     "Cayman Islands": {
+        "adm0_a3": "CYM",
         "fileName": "Cayman Islands.obj",
         "lat": 19.5,
         "lng": -80.5,
@@ -430,6 +473,7 @@
         "110m": false
     },
     "Central African Republic": {
+        "adm0_a3": "CAF",
         "fileName": "Central African Republic.obj",
         "lat": 7,
         "lng": 21,
@@ -440,6 +484,7 @@
         "110m": true
     },
     "Chad": {
+        "adm0_a3": "TCD",
         "fileName": "Chad.obj",
         "lat": 15,
         "lng": 19,
@@ -450,6 +495,7 @@
         "110m": true
     },
     "Chile": {
+        "adm0_a3": "CHL",
         "fileName": "Chile.obj",
         "lat": -30,
         "lng": -71,
@@ -460,6 +506,7 @@
         "110m": true
     },
     "China": {
+        "adm0_a3": "CHN",
         "fileName": "China.obj",
         "lat": 35,
         "lng": 105,
@@ -470,6 +517,7 @@
         "110m": true
     },
     "Clipperton Island": {
+        "adm0_a3": "CLP",
         "fileName": "Clipperton Island.obj",
         "lat": 10.283333,
         "lng": -109.2254215,
@@ -480,6 +528,7 @@
         "110m": false
     },
     "Colombia": {
+        "adm0_a3": "COL",
         "fileName": "Colombia.obj",
         "lat": 4,
         "lng": -72,
@@ -490,6 +539,7 @@
         "110m": true
     },
     "Comoros": {
+        "adm0_a3": "COM",
         "fileName": "Comoros.obj",
         "lat": -12.16666666,
         "lng": 44.25,
@@ -500,6 +550,7 @@
         "110m": false
     },
     "Cook Islands": {
+        "adm0_a3": "COK",
         "fileName": "Cook Islands.obj",
         "lat": -21.23333333,
         "lng": -159.76666666,
@@ -510,6 +561,7 @@
         "110m": false
     },
     "Costa Rica": {
+        "adm0_a3": "CRI",
         "fileName": "Costa Rica.obj",
         "lat": 10,
         "lng": -84,
@@ -520,6 +572,7 @@
         "110m": true
     },
     "Croatia": {
+        "adm0_a3": "HRV",
         "fileName": "Croatia.obj",
         "lat": 45.16666666,
         "lng": 15.5,
@@ -530,6 +583,7 @@
         "110m": true
     },
     "Cuba": {
+        "adm0_a3": "CUB",
         "fileName": "Cuba.obj",
         "lat": 21.5,
         "lng": -80,
@@ -540,6 +594,7 @@
         "110m": true
     },
     "Curaçao": {
+        "adm0_a3": "CUW",
         "fileName": "Curaçao.obj",
         "lat": 12.116667,
         "lng": -68.933333,
@@ -550,6 +605,7 @@
         "110m": false
     },
     "Cyprus No Mans Area": {
+        "adm0_a3": "CNM",
         "fileName": "Cyprus No Mans Area.obj",
         "lat": 35.0933707,
         "lng": 32.9203405,
@@ -560,6 +616,7 @@
         "110m": false
     },
     "Cyprus": {
+        "adm0_a3": "CYP",
         "fileName": "Cyprus.obj",
         "lat": 35,
         "lng": 33,
@@ -569,8 +626,9 @@
         "50m": true,
         "110m": true
     },
-    "Czech Republic": {
-        "fileName": "Czech Republic.obj",
+    "Czechia": {
+        "adm0_a3": "CZE",
+        "fileName": "Czechia.obj",
         "lat": 49.75,
         "lng": 15.5,
         "zoom": 12,
@@ -580,6 +638,7 @@
         "110m": true
     },
     "Democratic Republic of the Congo": {
+        "adm0_a3": "COD",
         "fileName": "Democratic Republic of the Congo.obj",
         "lat": -3.3069357,
         "lng": 13.4255805,
@@ -590,6 +649,7 @@
         "110m": true
     },
     "Denmark": {
+        "adm0_a3": "DNK",
         "fileName": "Denmark.obj",
         "lat": 56,
         "lng": 10,
@@ -600,6 +660,7 @@
         "110m": true
     },
     "Dhekelia Sovereign Base Area": {
+        "adm0_a3": "ESB",
         "fileName": "Dhekelia Sovereign Base Area.obj",
         "lat": 34.8427247,
         "lng": 33.0555601,
@@ -610,6 +671,7 @@
         "110m": false
     },
     "Djibouti": {
+        "adm0_a3": "DJI",
         "fileName": "Djibouti.obj",
         "lat": 11.5,
         "lng": 43,
@@ -620,6 +682,7 @@
         "110m": true
     },
     "Dominica": {
+        "adm0_a3": "DMA",
         "fileName": "Dominica.obj",
         "lat": 15.41666666,
         "lng": -61.33333333,
@@ -630,6 +693,7 @@
         "110m": false
     },
     "Dominican Republic": {
+        "adm0_a3": "DOM",
         "fileName": "Dominican Republic.obj",
         "lat": 19,
         "lng": -70.66666666,
@@ -640,6 +704,7 @@
         "110m": true
     },
     "East Timor": {
+        "adm0_a3": "TLS",
         "fileName": "East Timor.obj",
         "lat": -8.787693,
         "lng": 124.6076624,
@@ -650,6 +715,7 @@
         "110m": true
     },
     "Ecuador": {
+        "adm0_a3": "ECU",
         "fileName": "Ecuador.obj",
         "lat": -2,
         "lng": -77.5,
@@ -660,6 +726,7 @@
         "110m": true
     },
     "Egypt": {
+        "adm0_a3": "EGY",
         "fileName": "Egypt.obj",
         "lat": 27,
         "lng": 30,
@@ -670,6 +737,7 @@
         "110m": true
     },
     "El Salvador": {
+        "adm0_a3": "SLV",
         "fileName": "El Salvador.obj",
         "lat": 13.83333333,
         "lng": -88.91666666,
@@ -680,6 +748,7 @@
         "110m": true
     },
     "Equatorial Guinea": {
+        "adm0_a3": "GNQ",
         "fileName": "Equatorial Guinea.obj",
         "lat": 2,
         "lng": 10,
@@ -690,6 +759,7 @@
         "110m": true
     },
     "Eritrea": {
+        "adm0_a3": "ERI",
         "fileName": "Eritrea.obj",
         "lat": 15,
         "lng": 39,
@@ -700,6 +770,7 @@
         "110m": true
     },
     "Estonia": {
+        "adm0_a3": "EST",
         "fileName": "Estonia.obj",
         "lat": 59,
         "lng": 26,
@@ -710,6 +781,7 @@
         "110m": true
     },
     "Ethiopia": {
+        "adm0_a3": "ETH",
         "fileName": "Ethiopia.obj",
         "lat": 8,
         "lng": 38,
@@ -720,6 +792,7 @@
         "110m": true
     },
     "Falkland Islands": {
+        "adm0_a3": "FLK",
         "fileName": "Falkland Islands.obj",
         "lat": -51.75,
         "lng": -59,
@@ -730,6 +803,7 @@
         "110m": true
     },
     "Faroe Islands": {
+        "adm0_a3": "FRO",
         "fileName": "Faroe Islands.obj",
         "lat": 62,
         "lng": -7,
@@ -740,6 +814,7 @@
         "110m": false
     },
     "Federated States of Micronesia": {
+        "adm0_a3": "FSM",
         "fileName": "Federated States of Micronesia.obj",
         "lat": 6.890934654899699,
         "lng": 158.22988220772945,
@@ -750,6 +825,7 @@
         "110m": false
     },
     "Fiji": {
+        "adm0_a3": "FJI",
         "fileName": "Fiji.obj",
         "lat": -18,
         "lng": 175,
@@ -760,6 +836,7 @@
         "110m": true
     },
     "Finland": {
+        "adm0_a3": "FIN",
         "fileName": "Finland.obj",
         "lat": 64,
         "lng": 26,
@@ -770,6 +847,7 @@
         "110m": true
     },
     "France": {
+        "adm0_a3": "FRA",
         "fileName": "France.obj",
         "lat": 46,
         "lng": 2,
@@ -780,6 +858,7 @@
         "110m": true
     },
     "French Polynesia": {
+        "adm0_a3": "PYF",
         "fileName": "French Polynesia.obj",
         "lat": -15,
         "lng": -140,
@@ -790,6 +869,7 @@
         "110m": false
     },
     "French Southern and Antarctic Lands": {
+        "adm0_a3": "ATF",
         "fileName": "French Southern and Antarctic Lands.obj",
         "lat": -49.25,
         "lng": 69.167,
@@ -800,6 +880,7 @@
         "110m": true
     },
     "Gabon": {
+        "adm0_a3": "GAB",
         "fileName": "Gabon.obj",
         "lat": -1,
         "lng": 11.75,
@@ -810,6 +891,7 @@
         "110m": true
     },
     "Gambia": {
+        "adm0_a3": "GMB",
         "fileName": "Gambia.obj",
         "lat": 13.46666666,
         "lng": -16.56666666,
@@ -820,6 +902,7 @@
         "110m": true
     },
     "Georgia": {
+        "adm0_a3": "GEO",
         "fileName": "Georgia.obj",
         "lat": 42,
         "lng": 43.5,
@@ -830,6 +913,7 @@
         "110m": true
     },
     "Germany": {
+        "adm0_a3": "DEU",
         "fileName": "Germany.obj",
         "lat": 51,
         "lng": 9,
@@ -840,6 +924,7 @@
         "110m": true
     },
     "Ghana": {
+        "adm0_a3": "GHA",
         "fileName": "Ghana.obj",
         "lat": 8,
         "lng": -2,
@@ -850,6 +935,7 @@
         "110m": true
     },
     "Gibraltar": {
+        "adm0_a3": "GIB",
         "fileName": "Gibraltar.obj",
         "lat": 36.13333333,
         "lng": -5.35,
@@ -860,6 +946,7 @@
         "110m": false
     },
     "Greece": {
+        "adm0_a3": "GRC",
         "fileName": "Greece.obj",
         "lat": 39,
         "lng": 22,
@@ -870,6 +957,7 @@
         "110m": true
     },
     "Greenland": {
+        "adm0_a3": "GRL",
         "fileName": "Greenland.obj",
         "lat": 72,
         "lng": -40,
@@ -880,6 +968,7 @@
         "110m": true
     },
     "Grenada": {
+        "adm0_a3": "GRD",
         "fileName": "Grenada.obj",
         "lat": 12.11666666,
         "lng": -61.66666666,
@@ -890,6 +979,7 @@
         "110m": false
     },
     "Guam": {
+        "adm0_a3": "GUM",
         "fileName": "Guam.obj",
         "lat": 13.46666666,
         "lng": 144.78333333,
@@ -900,6 +990,7 @@
         "110m": false
     },
     "Guatemala": {
+        "adm0_a3": "GTM",
         "fileName": "Guatemala.obj",
         "lat": 15.5,
         "lng": -90.25,
@@ -910,6 +1001,7 @@
         "110m": true
     },
     "Guernsey": {
+        "adm0_a3": "GGY",
         "fileName": "Guernsey.obj",
         "lat": 49.46666666,
         "lng": -2.58333333,
@@ -919,8 +1011,9 @@
         "50m": true,
         "110m": false
     },
-    "Guinea Bissau": {
-        "fileName": "Guinea Bissau.obj",
+    "Guinea-Bissau": {
+        "adm0_a3": "GNB",
+        "fileName": "Guinea-Bissau.obj",
         "lat": 11.6985942,
         "lng": -16.4105889,
         "zoom": 11,
@@ -930,6 +1023,7 @@
         "110m": true
     },
     "Guinea": {
+        "adm0_a3": "GIN",
         "fileName": "Guinea.obj",
         "lat": 11,
         "lng": -10,
@@ -940,6 +1034,7 @@
         "110m": true
     },
     "Guyana": {
+        "adm0_a3": "GUY",
         "fileName": "Guyana.obj",
         "lat": 5,
         "lng": -59,
@@ -950,6 +1045,7 @@
         "110m": true
     },
     "Haiti": {
+        "adm0_a3": "HTI",
         "fileName": "Haiti.obj",
         "lat": 19,
         "lng": -72.41666666,
@@ -960,6 +1056,7 @@
         "110m": true
     },
     "Heard Island and McDonald Islands": {
+        "adm0_a3": "HMD",
         "fileName": "Heard Island and McDonald Islands.obj",
         "lat": -53.0762338,
         "lng": 73.3748465,
@@ -970,6 +1067,7 @@
         "110m": false
     },
     "Honduras": {
+        "adm0_a3": "HND",
         "fileName": "Honduras.obj",
         "lat": 15,
         "lng": -86.5,
@@ -980,6 +1078,7 @@
         "110m": true
     },
     "Hong Kong S.A.R.": {
+        "adm0_a3": "HKG",
         "fileName": "Hong Kong S.A.R..obj",
         "lat": 22.3526632,
         "lng": 113.9876138,
@@ -990,6 +1089,7 @@
         "110m": false
     },
     "Hungary": {
+        "adm0_a3": "HUN",
         "fileName": "Hungary.obj",
         "lat": 47,
         "lng": 20,
@@ -1000,6 +1100,7 @@
         "110m": true
     },
     "Iceland": {
+        "adm0_a3": "ISL",
         "fileName": "Iceland.obj",
         "lat": 65,
         "lng": -18,
@@ -1010,6 +1111,7 @@
         "110m": true
     },
     "India": {
+        "adm0_a3": "IND",
         "fileName": "India.obj",
         "lat": 20,
         "lng": 77,
@@ -1020,6 +1122,7 @@
         "110m": true
     },
     "Indian Ocean Territories": {
+        "adm0_a3": "IOA",
         "fileName": "Indian Ocean Territories.obj",
         "lat": -12.194512627999854,
         "lng": 101.1139103520001,
@@ -1030,6 +1133,7 @@
         "110m": false
     },
     "Indonesia": {
+        "adm0_a3": "IDN",
         "fileName": "Indonesia.obj",
         "lat": -5,
         "lng": 120,
@@ -1040,6 +1144,7 @@
         "110m": true
     },
     "Iran": {
+        "adm0_a3": "IRN",
         "fileName": "Iran.obj",
         "lat": 32,
         "lng": 53,
@@ -1050,6 +1155,7 @@
         "110m": true
     },
     "Iraq": {
+        "adm0_a3": "IRQ",
         "fileName": "Iraq.obj",
         "lat": 33,
         "lng": 44,
@@ -1060,6 +1166,7 @@
         "110m": true
     },
     "Ireland": {
+        "adm0_a3": "IRL",
         "fileName": "Ireland.obj",
         "lat": 53,
         "lng": -8,
@@ -1070,6 +1177,7 @@
         "110m": true
     },
     "Isle of Man": {
+        "adm0_a3": "IMN",
         "fileName": "Isle of Man.obj",
         "lat": 54.25,
         "lng": -4.5,
@@ -1080,6 +1188,7 @@
         "110m": false
     },
     "Israel": {
+        "adm0_a3": "ISR",
         "fileName": "Israel.obj",
         "lat": 31.47,
         "lng": 35.13,
@@ -1090,6 +1199,7 @@
         "110m": true
     },
     "Italy": {
+        "adm0_a3": "ITA",
         "fileName": "Italy.obj",
         "lat": 42.83333333,
         "lng": 12.83333333,
@@ -1100,16 +1210,18 @@
         "110m": true
     },
     "Ivory Coast": {
+        "adm0_a3": "CIV",
         "fileName": "Ivory Coast.obj",
         "lat": 8,
         "lng": -5,
-        "zoom": 17.0,
+        "zoom": 17,
         "color": "#D9D980",
         "10m": true,
         "50m": true,
         "110m": true
     },
     "Jamaica": {
+        "adm0_a3": "JAM",
         "fileName": "Jamaica.obj",
         "lat": 18.25,
         "lng": -77.5,
@@ -1120,6 +1232,7 @@
         "110m": true
     },
     "Japan": {
+        "adm0_a3": "JPN",
         "fileName": "Japan.obj",
         "lat": 36,
         "lng": 138,
@@ -1130,6 +1243,7 @@
         "110m": true
     },
     "Jersey": {
+        "adm0_a3": "JEY",
         "fileName": "Jersey.obj",
         "lat": 49.25,
         "lng": -2.16666666,
@@ -1140,6 +1254,7 @@
         "110m": false
     },
     "Jordan": {
+        "adm0_a3": "JOR",
         "fileName": "Jordan.obj",
         "lat": 31,
         "lng": 36,
@@ -1150,6 +1265,7 @@
         "110m": true
     },
     "Kazakhstan": {
+        "adm0_a3": "KAZ",
         "fileName": "Kazakhstan.obj",
         "lat": 48,
         "lng": 68,
@@ -1160,6 +1276,7 @@
         "110m": true
     },
     "Kenya": {
+        "adm0_a3": "KEN",
         "fileName": "Kenya.obj",
         "lat": 1,
         "lng": 38,
@@ -1170,6 +1287,7 @@
         "110m": true
     },
     "Kiribati": {
+        "adm0_a3": "KIR",
         "fileName": "Kiribati.obj",
         "lat": 1.41666666,
         "lng": 173,
@@ -1180,6 +1298,7 @@
         "110m": false
     },
     "Kosovo": {
+        "adm0_a3": "KOS",
         "fileName": "Kosovo.obj",
         "lat": 42.666667,
         "lng": 21.166667,
@@ -1190,6 +1309,7 @@
         "110m": true
     },
     "Kuwait": {
+        "adm0_a3": "KWT",
         "fileName": "Kuwait.obj",
         "lat": 29.5,
         "lng": 45.75,
@@ -1200,6 +1320,7 @@
         "110m": true
     },
     "Kyrgyzstan": {
+        "adm0_a3": "KGZ",
         "fileName": "Kyrgyzstan.obj",
         "lat": 41,
         "lng": 75,
@@ -1210,6 +1331,7 @@
         "110m": true
     },
     "Laos": {
+        "adm0_a3": "LAO",
         "fileName": "Laos.obj",
         "lat": 18,
         "lng": 105,
@@ -1220,6 +1342,7 @@
         "110m": true
     },
     "Latvia": {
+        "adm0_a3": "LVA",
         "fileName": "Latvia.obj",
         "lat": 57,
         "lng": 25,
@@ -1230,6 +1353,7 @@
         "110m": true
     },
     "Lebanon": {
+        "adm0_a3": "LBN",
         "fileName": "Lebanon.obj",
         "lat": 33.83333333,
         "lng": 35.83333333,
@@ -1240,6 +1364,7 @@
         "110m": true
     },
     "Lesotho": {
+        "adm0_a3": "LSO",
         "fileName": "Lesotho.obj",
         "lat": -29.5,
         "lng": 28.5,
@@ -1250,6 +1375,7 @@
         "110m": true
     },
     "Liberia": {
+        "adm0_a3": "LBR",
         "fileName": "Liberia.obj",
         "lat": 6.5,
         "lng": -9.5,
@@ -1260,6 +1386,7 @@
         "110m": true
     },
     "Libya": {
+        "adm0_a3": "LBY",
         "fileName": "Libya.obj",
         "lat": 25,
         "lng": 17,
@@ -1270,6 +1397,7 @@
         "110m": true
     },
     "Liechtenstein": {
+        "adm0_a3": "LIE",
         "fileName": "Liechtenstein.obj",
         "lat": 47.26666666,
         "lng": 9.53333333,
@@ -1280,6 +1408,7 @@
         "110m": false
     },
     "Lithuania": {
+        "adm0_a3": "LTU",
         "fileName": "Lithuania.obj",
         "lat": 56,
         "lng": 24,
@@ -1290,6 +1419,7 @@
         "110m": true
     },
     "Luxembourg": {
+        "adm0_a3": "LUX",
         "fileName": "Luxembourg.obj",
         "lat": 49.75,
         "lng": 6.16666666,
@@ -1300,6 +1430,7 @@
         "110m": true
     },
     "Macao S.A.R": {
+        "adm0_a3": "MAC",
         "fileName": "Macao S.A.R.obj",
         "lat": 22.1618283,
         "lng": 113.5351331,
@@ -1309,8 +1440,9 @@
         "50m": true,
         "110m": false
     },
-    "Macedonia": {
-        "fileName": "Macedonia.obj",
+    "North Macedonia": {
+        "adm0_a3": "MKD",
+        "fileName": "North Macedonia.obj",
         "lat": 41.83333333,
         "lng": 22,
         "zoom": 13,
@@ -1320,6 +1452,7 @@
         "110m": true
     },
     "Madagascar": {
+        "adm0_a3": "MDG",
         "fileName": "Madagascar.obj",
         "lat": -20,
         "lng": 47,
@@ -1330,6 +1463,7 @@
         "110m": true
     },
     "Malawi": {
+        "adm0_a3": "MWI",
         "fileName": "Malawi.obj",
         "lat": -13.5,
         "lng": 34,
@@ -1340,6 +1474,7 @@
         "110m": true
     },
     "Malaysia": {
+        "adm0_a3": "MYS",
         "fileName": "Malaysia.obj",
         "lat": 2.5,
         "lng": 112.5,
@@ -1350,6 +1485,7 @@
         "110m": true
     },
     "Maldives": {
+        "adm0_a3": "MDV",
         "fileName": "Maldives.obj",
         "lat": 3.25,
         "lng": 73,
@@ -1360,6 +1496,7 @@
         "110m": false
     },
     "Mali": {
+        "adm0_a3": "MLI",
         "fileName": "Mali.obj",
         "lat": 17,
         "lng": -4,
@@ -1370,6 +1507,7 @@
         "110m": true
     },
     "Malta": {
+        "adm0_a3": "MLT",
         "fileName": "Malta.obj",
         "lat": 35.83333333,
         "lng": 14.58333333,
@@ -1380,6 +1518,7 @@
         "110m": false
     },
     "Marshall Islands": {
+        "adm0_a3": "MHL",
         "fileName": "Marshall Islands.obj",
         "lat": 9,
         "lng": 168,
@@ -1390,6 +1529,7 @@
         "110m": false
     },
     "Mauritania": {
+        "adm0_a3": "MRT",
         "fileName": "Mauritania.obj",
         "lat": 20,
         "lng": -12,
@@ -1400,6 +1540,7 @@
         "110m": true
     },
     "Mauritius": {
+        "adm0_a3": "MUS",
         "fileName": "Mauritius.obj",
         "lat": -20.28333333,
         "lng": 57.55,
@@ -1410,6 +1551,7 @@
         "110m": false
     },
     "Mexico": {
+        "adm0_a3": "MEX",
         "fileName": "Mexico.obj",
         "lat": 23,
         "lng": -102,
@@ -1420,6 +1562,7 @@
         "110m": true
     },
     "Moldova": {
+        "adm0_a3": "MDA",
         "fileName": "Moldova.obj",
         "lat": 47,
         "lng": 29,
@@ -1430,6 +1573,7 @@
         "110m": true
     },
     "Monaco": {
+        "adm0_a3": "MCO",
         "fileName": "Monaco.obj",
         "lat": 43.73333333,
         "lng": 7.4,
@@ -1440,6 +1584,7 @@
         "110m": false
     },
     "Mongolia": {
+        "adm0_a3": "MNG",
         "fileName": "Mongolia.obj",
         "lat": 46,
         "lng": 105,
@@ -1450,6 +1595,7 @@
         "110m": true
     },
     "Montenegro": {
+        "adm0_a3": "MNE",
         "fileName": "Montenegro.obj",
         "lat": 42.5,
         "lng": 19.3,
@@ -1460,6 +1606,7 @@
         "110m": true
     },
     "Montserrat": {
+        "adm0_a3": "MSR",
         "fileName": "Montserrat.obj",
         "lat": 16.75,
         "lng": -62.2,
@@ -1470,6 +1617,7 @@
         "110m": false
     },
     "Morocco": {
+        "adm0_a3": "MAR",
         "fileName": "Morocco.obj",
         "lat": 32,
         "lng": -5,
@@ -1480,6 +1628,7 @@
         "110m": true
     },
     "Mozambique": {
+        "adm0_a3": "MOZ",
         "fileName": "Mozambique.obj",
         "lat": -18.25,
         "lng": 35,
@@ -1490,6 +1639,7 @@
         "110m": true
     },
     "Myanmar": {
+        "adm0_a3": "MMR",
         "fileName": "Myanmar.obj",
         "lat": 22,
         "lng": 98,
@@ -1500,6 +1650,7 @@
         "110m": true
     },
     "Namibia": {
+        "adm0_a3": "NAM",
         "fileName": "Namibia.obj",
         "lat": -22,
         "lng": 17,
@@ -1510,6 +1661,7 @@
         "110m": true
     },
     "Nauru": {
+        "adm0_a3": "NRU",
         "fileName": "Nauru.obj",
         "lat": -0.53333333,
         "lng": 166.91666666,
@@ -1520,6 +1672,7 @@
         "110m": false
     },
     "Nepal": {
+        "adm0_a3": "NPL",
         "fileName": "Nepal.obj",
         "lat": 28,
         "lng": 84,
@@ -1530,6 +1683,7 @@
         "110m": true
     },
     "Netherlands": {
+        "adm0_a3": "NLD",
         "fileName": "Netherlands.obj",
         "lat": 52.5,
         "lng": 5.75,
@@ -1540,6 +1694,7 @@
         "110m": true
     },
     "New Caledonia": {
+        "adm0_a3": "NCL",
         "fileName": "New Caledonia.obj",
         "lat": -21.5,
         "lng": 165.5,
@@ -1550,6 +1705,7 @@
         "110m": true
     },
     "New Zealand": {
+        "adm0_a3": "NZL",
         "fileName": "New Zealand.obj",
         "lat": -41,
         "lng": 174,
@@ -1560,6 +1716,7 @@
         "110m": true
     },
     "Nicaragua": {
+        "adm0_a3": "NIC",
         "fileName": "Nicaragua.obj",
         "lat": 13,
         "lng": -85,
@@ -1570,6 +1727,7 @@
         "110m": true
     },
     "Niger": {
+        "adm0_a3": "NER",
         "fileName": "Niger.obj",
         "lat": 16,
         "lng": 8,
@@ -1580,6 +1738,7 @@
         "110m": true
     },
     "Nigeria": {
+        "adm0_a3": "NGA",
         "fileName": "Nigeria.obj",
         "lat": 10,
         "lng": 8,
@@ -1590,6 +1749,7 @@
         "110m": true
     },
     "Niue": {
+        "adm0_a3": "NIU",
         "fileName": "Niue.obj",
         "lat": -19.03333333,
         "lng": -169.86666666,
@@ -1600,6 +1760,7 @@
         "110m": false
     },
     "Norfolk Island": {
+        "adm0_a3": "NFK",
         "fileName": "Norfolk Island.obj",
         "lat": -29.03333333,
         "lng": 167.95,
@@ -1610,6 +1771,7 @@
         "110m": false
     },
     "North Korea": {
+        "adm0_a3": "PRK",
         "fileName": "North Korea.obj",
         "lat": 40,
         "lng": 127,
@@ -1620,6 +1782,7 @@
         "110m": true
     },
     "Northern Cyprus": {
+        "adm0_a3": "CYN",
         "fileName": "Northern Cyprus.obj",
         "lat": 35.3567998,
         "lng": 33.0964174,
@@ -1630,6 +1793,7 @@
         "110m": true
     },
     "Northern Mariana Islands": {
+        "adm0_a3": "MNP",
         "fileName": "Northern Mariana Islands.obj",
         "lat": 15.2,
         "lng": 145.75,
@@ -1640,6 +1804,7 @@
         "110m": false
     },
     "Norway": {
+        "adm0_a3": "NOR",
         "fileName": "Norway.obj",
         "lat": 62,
         "lng": 10,
@@ -1650,6 +1815,7 @@
         "110m": true
     },
     "Oman": {
+        "adm0_a3": "OMN",
         "fileName": "Oman.obj",
         "lat": 21,
         "lng": 57,
@@ -1660,6 +1826,7 @@
         "110m": true
     },
     "Pakistan": {
+        "adm0_a3": "PAK",
         "fileName": "Pakistan.obj",
         "lat": 30,
         "lng": 70,
@@ -1670,6 +1837,7 @@
         "110m": true
     },
     "Palau": {
+        "adm0_a3": "PLW",
         "fileName": "Palau.obj",
         "lat": 7.5,
         "lng": 134.5,
@@ -1680,6 +1848,7 @@
         "110m": false
     },
     "Palestine": {
+        "adm0_a3": "PSX",
         "fileName": "Palestine.obj",
         "lat": 31.9,
         "lng": 35.2,
@@ -1690,6 +1859,7 @@
         "110m": true
     },
     "Panama": {
+        "adm0_a3": "PAN",
         "fileName": "Panama.obj",
         "lat": 9,
         "lng": -80,
@@ -1700,6 +1870,7 @@
         "110m": true
     },
     "Papua New Guinea": {
+        "adm0_a3": "PNG",
         "fileName": "Papua New Guinea.obj",
         "lat": -6,
         "lng": 147,
@@ -1710,6 +1881,7 @@
         "110m": true
     },
     "Paraguay": {
+        "adm0_a3": "PRY",
         "fileName": "Paraguay.obj",
         "lat": -23,
         "lng": -58,
@@ -1720,6 +1892,7 @@
         "110m": true
     },
     "Peru": {
+        "adm0_a3": "PER",
         "fileName": "Peru.obj",
         "lat": -10,
         "lng": -76,
@@ -1730,6 +1903,7 @@
         "110m": true
     },
     "Philippines": {
+        "adm0_a3": "PHL",
         "fileName": "Philippines.obj",
         "lat": 13,
         "lng": 122,
@@ -1740,6 +1914,7 @@
         "110m": true
     },
     "Pitcairn Islands": {
+        "adm0_a3": "PCN",
         "fileName": "Pitcairn Islands.obj",
         "lat": -25.06666666,
         "lng": -130.1,
@@ -1750,6 +1925,7 @@
         "110m": false
     },
     "Poland": {
+        "adm0_a3": "POL",
         "fileName": "Poland.obj",
         "lat": 52,
         "lng": 20,
@@ -1760,6 +1936,7 @@
         "110m": true
     },
     "Portugal": {
+        "adm0_a3": "PRT",
         "fileName": "Portugal.obj",
         "lat": 39.5,
         "lng": -8,
@@ -1770,6 +1947,7 @@
         "110m": true
     },
     "Puerto Rico": {
+        "adm0_a3": "PRI",
         "fileName": "Puerto Rico.obj",
         "lat": 18.25,
         "lng": -66.5,
@@ -1780,6 +1958,7 @@
         "110m": true
     },
     "Qatar": {
+        "adm0_a3": "QAT",
         "fileName": "Qatar.obj",
         "lat": 25.5,
         "lng": 51.25,
@@ -1789,8 +1968,9 @@
         "50m": true,
         "110m": true
     },
-    "Republic of Congo": {
-        "fileName": "Republic of Congo.obj",
+    "Republic of the Congo": {
+        "adm0_a3": "COG",
+        "fileName": "Republic of the Congo.obj",
         "lat": -0.6921656,
         "lng": 10.3856237,
         "zoom": 17.8,
@@ -1800,6 +1980,7 @@
         "110m": true
     },
     "Republic of Serbia": {
+        "adm0_a3": "SRB",
         "fileName": "Republic of Serbia.obj",
         "lat": 44.1888178,
         "lng": 18.6793902,
@@ -1810,6 +1991,7 @@
         "110m": true
     },
     "Romania": {
+        "adm0_a3": "ROU",
         "fileName": "Romania.obj",
         "lat": 46,
         "lng": 25,
@@ -1820,6 +2002,7 @@
         "110m": true
     },
     "Russia": {
+        "adm0_a3": "RUS",
         "fileName": "Russia.obj",
         "lat": 60,
         "lng": 100,
@@ -1830,6 +2013,7 @@
         "110m": true
     },
     "Rwanda": {
+        "adm0_a3": "RWA",
         "fileName": "Rwanda.obj",
         "lat": -2,
         "lng": 30,
@@ -1840,6 +2024,7 @@
         "110m": true
     },
     "Saint Barthelemy": {
+        "adm0_a3": "BLM",
         "fileName": "Saint Barthelemy.obj",
         "lat": 17.9221469,
         "lng": -62.9064695,
@@ -1850,6 +2035,7 @@
         "110m": false
     },
     "Saint Helena": {
+        "adm0_a3": "SHN",
         "fileName": "Saint Helena.obj",
         "lat": -15.9587411,
         "lng": -5.7854431,
@@ -1860,6 +2046,7 @@
         "110m": false
     },
     "Saint Kitts and Nevis": {
+        "adm0_a3": "KNA",
         "fileName": "Saint Kitts and Nevis.obj",
         "lat": 17.33333333,
         "lng": -62.75,
@@ -1870,6 +2057,7 @@
         "110m": false
     },
     "Saint Lucia": {
+        "adm0_a3": "LCA",
         "fileName": "Saint Lucia.obj",
         "lat": 13.88333333,
         "lng": -60.96666666,
@@ -1880,6 +2068,7 @@
         "110m": false
     },
     "Saint Martin": {
+        "adm0_a3": "MAF",
         "fileName": "Saint Martin.obj",
         "lat": 18.08333333,
         "lng": -63.95,
@@ -1890,6 +2079,7 @@
         "110m": false
     },
     "Saint Pierre and Miquelon": {
+        "adm0_a3": "SPM",
         "fileName": "Saint Pierre and Miquelon.obj",
         "lat": 46.83333333,
         "lng": -56.33333333,
@@ -1900,6 +2090,7 @@
         "110m": false
     },
     "Saint Vincent and the Grenadines": {
+        "adm0_a3": "VCT",
         "fileName": "Saint Vincent and the Grenadines.obj",
         "lat": 13.25,
         "lng": -61.2,
@@ -1910,6 +2101,7 @@
         "110m": false
     },
     "Samoa": {
+        "adm0_a3": "WSM",
         "fileName": "Samoa.obj",
         "lat": -13.58333333,
         "lng": -172.33333333,
@@ -1920,6 +2112,7 @@
         "110m": false
     },
     "San Marino": {
+        "adm0_a3": "SMR",
         "fileName": "San Marino.obj",
         "lat": 43.76666666,
         "lng": 12.41666666,
@@ -1929,8 +2122,9 @@
         "50m": true,
         "110m": false
     },
-    "Sao Tome and Principe": {
-        "fileName": "Sao Tome and Principe.obj",
+    "São Tomé and Principe": {
+        "adm0_a3": "STP",
+        "fileName": "São Tomé and Principe.obj",
         "lat": 0.8984738,
         "lng": 5.8720835,
         "zoom": 11.2,
@@ -1940,6 +2134,7 @@
         "110m": false
     },
     "Saudi Arabia": {
+        "adm0_a3": "SAU",
         "fileName": "Saudi Arabia.obj",
         "lat": 25,
         "lng": 45,
@@ -1950,6 +2145,7 @@
         "110m": true
     },
     "Scarborough Reef": {
+        "adm0_a3": "SCR",
         "fileName": "Scarborough Reef.obj",
         "lat": 15.1641788,
         "lng": 117.708202,
@@ -1960,6 +2156,7 @@
         "110m": false
     },
     "Senegal": {
+        "adm0_a3": "SEN",
         "fileName": "Senegal.obj",
         "lat": 14,
         "lng": -14,
@@ -1970,6 +2167,7 @@
         "110m": true
     },
     "Serranilla Bank": {
+        "adm0_a3": "SER",
         "fileName": "Serranilla Bank.obj",
         "lat": 15.863999742000088,
         "lng": -78.64041093699993,
@@ -1980,6 +2178,7 @@
         "110m": false
     },
     "Seychelles": {
+        "adm0_a3": "SYC",
         "fileName": "Seychelles.obj",
         "lat": -4.58333333,
         "lng": 55.66666666,
@@ -1990,6 +2189,7 @@
         "110m": false
     },
     "Siachen Glacier": {
+        "adm0_a3": "KAS",
         "fileName": "Siachen Glacier.obj",
         "lat": 35.4305282,
         "lng": 76.7144928,
@@ -2000,6 +2200,7 @@
         "110m": false
     },
     "Sierra Leone": {
+        "adm0_a3": "SLE",
         "fileName": "Sierra Leone.obj",
         "lat": 8.5,
         "lng": -11.5,
@@ -2010,6 +2211,7 @@
         "110m": true
     },
     "Singapore": {
+        "adm0_a3": "SGP",
         "fileName": "Singapore.obj",
         "lat": 1.36666666,
         "lng": 103.8,
@@ -2020,6 +2222,7 @@
         "110m": false
     },
     "Sint Maarten": {
+        "adm0_a3": "SXM",
         "fileName": "Sint Maarten.obj",
         "lat": 18.033333,
         "lng": -63.05,
@@ -2030,6 +2233,7 @@
         "110m": false
     },
     "Slovakia": {
+        "adm0_a3": "SVK",
         "fileName": "Slovakia.obj",
         "lat": 48.66666666,
         "lng": 19.5,
@@ -2040,6 +2244,7 @@
         "110m": true
     },
     "Slovenia": {
+        "adm0_a3": "SVN",
         "fileName": "Slovenia.obj",
         "lat": 46.11666666,
         "lng": 14.81666666,
@@ -2050,6 +2255,7 @@
         "110m": true
     },
     "Solomon Islands": {
+        "adm0_a3": "SLB",
         "fileName": "Solomon Islands.obj",
         "lat": -8,
         "lng": 159,
@@ -2060,6 +2266,7 @@
         "110m": true
     },
     "Somalia": {
+        "adm0_a3": "SOM",
         "fileName": "Somalia.obj",
         "lat": 10,
         "lng": 49,
@@ -2070,6 +2277,7 @@
         "110m": true
     },
     "Somaliland": {
+        "adm0_a3": "SOL",
         "fileName": "Somaliland.obj",
         "lat": 9.717748,
         "lng": 43.5560337,
@@ -2080,6 +2288,7 @@
         "110m": true
     },
     "South Africa": {
+        "adm0_a3": "ZAF",
         "fileName": "South Africa.obj",
         "lat": -29,
         "lng": 24,
@@ -2089,8 +2298,9 @@
         "50m": true,
         "110m": true
     },
-    "South Georgia and South Sandwich Islands": {
-        "fileName": "South Georgia and South Sandwich Islands.obj",
+    "South Georgia and the Islands": {
+        "adm0_a3": "SGS",
+        "fileName": "South Georgia and the Islands.obj",
         "lat": -56.8013382,
         "lng": -36.4319485,
         "zoom": 25.5,
@@ -2100,6 +2310,7 @@
         "110m": false
     },
     "South Korea": {
+        "adm0_a3": "KOR",
         "fileName": "South Korea.obj",
         "lat": 37,
         "lng": 127.5,
@@ -2110,6 +2321,7 @@
         "110m": true
     },
     "South Sudan": {
+        "adm0_a3": "SDS",
         "fileName": "South Sudan.obj",
         "lat": 7,
         "lng": 30,
@@ -2120,6 +2332,7 @@
         "110m": true
     },
     "Spain": {
+        "adm0_a3": "ESP",
         "fileName": "Spain.obj",
         "lat": 40,
         "lng": -4,
@@ -2130,6 +2343,7 @@
         "110m": true
     },
     "Spratly Islands": {
+        "adm0_a3": "PGA",
         "fileName": "Spratly Islands.obj",
         "lat": 10.7232817,
         "lng": 115.8177107,
@@ -2140,6 +2354,7 @@
         "110m": false
     },
     "Sri Lanka": {
+        "adm0_a3": "LKA",
         "fileName": "Sri Lanka.obj",
         "lat": 7,
         "lng": 81,
@@ -2150,6 +2365,7 @@
         "110m": true
     },
     "Sudan": {
+        "adm0_a3": "SDN",
         "fileName": "Sudan.obj",
         "lat": 15,
         "lng": 30,
@@ -2160,6 +2376,7 @@
         "110m": true
     },
     "Suriname": {
+        "adm0_a3": "SUR",
         "fileName": "Suriname.obj",
         "lat": 4,
         "lng": -56,
@@ -2169,8 +2386,9 @@
         "50m": true,
         "110m": true
     },
-    "Swaziland": {
-        "fileName": "Swaziland.obj",
+    "eSwatini": {
+        "adm0_a3": "SWZ",
+        "fileName": "eSwatini.obj",
         "lat": -26.5,
         "lng": 31.5,
         "zoom": 18.7,
@@ -2180,6 +2398,7 @@
         "110m": true
     },
     "Sweden": {
+        "adm0_a3": "SWE",
         "fileName": "Sweden.obj",
         "lat": 62,
         "lng": 15,
@@ -2190,6 +2409,7 @@
         "110m": true
     },
     "Switzerland": {
+        "adm0_a3": "CHE",
         "fileName": "Switzerland.obj",
         "lat": 47,
         "lng": 8,
@@ -2200,6 +2420,7 @@
         "110m": true
     },
     "Syria": {
+        "adm0_a3": "SYR",
         "fileName": "Syria.obj",
         "lat": 35,
         "lng": 38,
@@ -2210,6 +2431,7 @@
         "110m": true
     },
     "Taiwan": {
+        "adm0_a3": "TWN",
         "fileName": "Taiwan.obj",
         "lat": 23.5,
         "lng": 121,
@@ -2220,6 +2442,7 @@
         "110m": true
     },
     "Tajikistan": {
+        "adm0_a3": "TJK",
         "fileName": "Tajikistan.obj",
         "lat": 39,
         "lng": 71,
@@ -2230,6 +2453,7 @@
         "110m": true
     },
     "Thailand": {
+        "adm0_a3": "THA",
         "fileName": "Thailand.obj",
         "lat": 15,
         "lng": 100,
@@ -2240,6 +2464,7 @@
         "110m": true
     },
     "The Bahamas": {
+        "adm0_a3": "BHS",
         "fileName": "The Bahamas.obj",
         "lat": 24.4179174,
         "lng": -78.2108466,
@@ -2250,6 +2475,7 @@
         "110m": true
     },
     "Togo": {
+        "adm0_a3": "TGO",
         "fileName": "Togo.obj",
         "lat": 8,
         "lng": 1.16666666,
@@ -2260,6 +2486,7 @@
         "110m": true
     },
     "Tonga": {
+        "adm0_a3": "TON",
         "fileName": "Tonga.obj",
         "lat": -20,
         "lng": -175,
@@ -2270,6 +2497,7 @@
         "110m": false
     },
     "Trinidad and Tobago": {
+        "adm0_a3": "TTO",
         "fileName": "Trinidad and Tobago.obj",
         "lat": 11,
         "lng": -61,
@@ -2280,6 +2508,7 @@
         "110m": true
     },
     "Tunisia": {
+        "adm0_a3": "TUN",
         "fileName": "Tunisia.obj",
         "lat": 34,
         "lng": 9,
@@ -2290,6 +2519,7 @@
         "110m": true
     },
     "Turkey": {
+        "adm0_a3": "TUR",
         "fileName": "Turkey.obj",
         "lat": 39,
         "lng": 35,
@@ -2300,6 +2530,7 @@
         "110m": true
     },
     "Turkmenistan": {
+        "adm0_a3": "TKM",
         "fileName": "Turkmenistan.obj",
         "lat": 40,
         "lng": 60,
@@ -2310,6 +2541,7 @@
         "110m": true
     },
     "Turks and Caicos Islands": {
+        "adm0_a3": "TCA",
         "fileName": "Turks and Caicos Islands.obj",
         "lat": 21.75,
         "lng": -71.58333333,
@@ -2320,6 +2552,7 @@
         "110m": false
     },
     "Tuvalu": {
+        "adm0_a3": "TUV",
         "fileName": "Tuvalu.obj",
         "lat": -8,
         "lng": 178,
@@ -2330,6 +2563,7 @@
         "110m": false
     },
     "Uganda": {
+        "adm0_a3": "UGA",
         "fileName": "Uganda.obj",
         "lat": 1,
         "lng": 32,
@@ -2340,6 +2574,7 @@
         "110m": true
     },
     "Ukraine": {
+        "adm0_a3": "UKR",
         "fileName": "Ukraine.obj",
         "lat": 49,
         "lng": 32,
@@ -2350,6 +2585,7 @@
         "110m": true
     },
     "United Arab Emirates": {
+        "adm0_a3": "ARE",
         "fileName": "United Arab Emirates.obj",
         "lat": 24,
         "lng": 54,
@@ -2360,6 +2596,7 @@
         "110m": true
     },
     "United Kingdom": {
+        "adm0_a3": "GBR",
         "fileName": "United Kingdom.obj",
         "lat": 54,
         "lng": -2,
@@ -2370,6 +2607,7 @@
         "110m": true
     },
     "United Republic of Tanzania": {
+        "adm0_a3": "TZA",
         "fileName": "United Republic of Tanzania.obj",
         "lat": -6.3533544,
         "lng": 30.4914538,
@@ -2380,6 +2618,7 @@
         "110m": true
     },
     "United States Minor Outlying Islands": {
+        "adm0_a3": "UMI",
         "fileName": "United States Minor Outlying Islands.obj",
         "lat": 19.2911437,
         "lng": 166.618332,
@@ -2390,6 +2629,7 @@
         "110m": false
     },
     "United States of America": {
+        "adm0_a3": "USA",
         "fileName": "United States of America.obj",
         "lat": 36.2113865,
         "lng": -113.7172988,
@@ -2400,6 +2640,7 @@
         "110m": true
     },
     "United States Virgin Islands": {
+        "adm0_a3": "VIR",
         "fileName": "United States Virgin Islands.obj",
         "lat": 18.35,
         "lng": -64.933333,
@@ -2410,6 +2651,7 @@
         "110m": false
     },
     "Uruguay": {
+        "adm0_a3": "URY",
         "fileName": "Uruguay.obj",
         "lat": -33,
         "lng": -56,
@@ -2420,6 +2662,7 @@
         "110m": true
     },
     "US Naval Base Guantanamo Bay": {
+        "adm0_a3": "USG",
         "fileName": "US Naval Base Guantanamo Bay.obj",
         "lat": 19.927095081000132,
         "lng": -75.19312655199985,
@@ -2430,6 +2673,7 @@
         "110m": false
     },
     "Uzbekistan": {
+        "adm0_a3": "UZB",
         "fileName": "Uzbekistan.obj",
         "lat": 41,
         "lng": 64,
@@ -2440,6 +2684,7 @@
         "110m": true
     },
     "Vanuatu": {
+        "adm0_a3": "VUT",
         "fileName": "Vanuatu.obj",
         "lat": -16,
         "lng": 167,
@@ -2450,6 +2695,7 @@
         "110m": true
     },
     "Vatican": {
+        "adm0_a3": "VAT",
         "fileName": "Vatican.obj",
         "lat": 41.9038163,
         "lng": 12.4476838,
@@ -2460,6 +2706,7 @@
         "110m": false
     },
     "Venezuela": {
+        "adm0_a3": "VEN",
         "fileName": "Venezuela.obj",
         "lat": 8,
         "lng": -66,
@@ -2470,6 +2717,7 @@
         "110m": true
     },
     "Vietnam": {
+        "adm0_a3": "VNM",
         "fileName": "Vietnam.obj",
         "lat": 16.16666666,
         "lng": 107.83333333,
@@ -2480,6 +2728,7 @@
         "110m": true
     },
     "Wallis and Futuna": {
+        "adm0_a3": "WLF",
         "fileName": "Wallis and Futuna.obj",
         "lat": -13.3,
         "lng": -176.2,
@@ -2490,6 +2739,7 @@
         "110m": false
     },
     "Western Sahara": {
+        "adm0_a3": "SAH",
         "fileName": "Western Sahara.obj",
         "lat": 24.5,
         "lng": -13,
@@ -2500,6 +2750,7 @@
         "110m": true
     },
     "Yemen": {
+        "adm0_a3": "YEM",
         "fileName": "Yemen.obj",
         "lat": 15,
         "lng": 48,
@@ -2510,6 +2761,7 @@
         "110m": true
     },
     "Zambia": {
+        "adm0_a3": "ZMB",
         "fileName": "Zambia.obj",
         "lat": -15,
         "lng": 30,
@@ -2520,6 +2772,7 @@
         "110m": true
     },
     "Zimbabwe": {
+        "adm0_a3": "ZWE",
         "fileName": "Zimbabwe.obj",
         "lat": -20,
         "lng": 30,

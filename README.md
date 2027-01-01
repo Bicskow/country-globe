@@ -52,9 +52,11 @@ the preview. To keep the update, run `npm run generate:flat` and commit
 the changed `vendor/geojson-regions` reference alongside the updated outlines.
 
 The 10m dataset determines preview membership. Each refresh removes obsolete
-preview entries and meshes. Known renames use Natural Earth’s `adm0_a3` codes
-to retain the original filenames. Existing entries in `resources/countries.json`
-take priority, followed by saved preview entries. Their settings remain intact,
+preview entries and meshes. The generator matches settings by Natural Earth’s
+`adm0_a3` code. When the upstream name changes, the preview uses the new name
+for the country list and OBJ filename while keeping the saved camera and color
+settings. Existing entries in `resources/countries.json` take priority, followed
+by saved preview entries. Their settings remain intact,
 even if adjacent countries already share a color.
 
 For new entries only, the generator chooses a color distinct from neighbors
