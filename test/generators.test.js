@@ -229,3 +229,44 @@ test('color selection detects partial borders even without matching vertices', (
   const data = previewMetadata(layers, new Map([['Fixed', 'FIX'], ['Added', 'ADD']]), { Fixed: { color: '#E7E7E7' } });
   assert.notEqual(data.Added.color, data.Fixed.color);
 });
+
+test('publish validates the whole preview before replacing the default globe', t => {
+  const { write, read, run } = workspace(t);
+  const feature = {
+    properties: { admin: 'Island', adm0_a3: 'ISL' },
+    geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [0, 1], [0, 0]]] },
+  };
+  const scales = ['10m', '50m', '110m'];
+  for (const scale of scales) {
+    write(`vendor/geojson-regions/static/countries/${scale}/all.geojson`, JSON.stringify({ features: [feature] }));
+    write(`3dobj/${scale}/Old.obj`, 'old');
+  }
+  write('resources/countries.json', '{}');
+  write('3dobj/10m/notes.txt', 'keep');
+  const publish = () => run('publish-globe.js');
+  assert.throws(publish, /Missing globe preview/);
+  run('country-mesh-generator.js');
+  const file = 'generated/resources/countries.json';
+  const json = read(file);
+  write(file, '{}');
+  assert.throws(publish, /country list/);
+  write(file, json);
+  const last = 'generated/3dobj/110m/Island.obj';
+  const mesh = read(last);
+  write(last, mesh.slice(0, -10));
+  assert.throws(publish, /Preview mesh differs/);
+  assert.equal(read('resources/countries.json'), '{}');
+  assert.equal(read('3dobj/10m/Old.obj'), 'old');
+  assert.throws(() => read('3dobj/10m/Island.obj'), { code: 'ENOENT' });
+
+  write(last, mesh);
+  publish();
+  publish();
+  assert.equal(read('resources/countries.json'), json);
+  assert.equal(read('3dobj/10m/notes.txt'), 'keep');
+  for (const scale of scales) {
+    const obj = `3dobj/${scale}/Island.obj`;
+    assert.equal(read(obj), read('generated/' + obj));
+    assert.throws(() => read(`3dobj/${scale}/Old.obj`), { code: 'ENOENT' });
+  }
+});

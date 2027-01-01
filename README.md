@@ -36,7 +36,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Compare the [JavaScript preview](http://127.0.0.1:8000/?mesh=js) with the
-[original Blender meshes](http://127.0.0.1:8000/). Both views use 10m boundaries.
+[default globe](http://127.0.0.1:8000/). Both views use 10m boundaries.
 The preview writes all three resolutions to `generated/3dobj/` and metadata
 to `generated/resources/countries.json`. Git ignores these outputs.
 
@@ -48,8 +48,16 @@ Both generators read the default 10m, 50m and 110m files from
 uncompressed `all.geojson` fallback. Once initialized, the submodule works offline.
 
 Run `npm run update:globe` to fetch the latest upstream revision and rebuild
-the preview. To keep the update, run `npm run generate:flat` and commit
-the changed `vendor/geojson-regions` reference alongside the updated outlines.
+the preview. After reviewing it, run `npm run publish:globe` to replace the
+default globe’s OBJ files under `3dobj/` and its `resources/countries.json`.
+This removes obsolete meshes. The command checks the preview metadata and
+compares each mesh with the local submodule before replacing any files.
+It works offline. If validation fails, rebuild with `npm run generate:meshes`
+and review the preview again.
+
+Review the changes with `git status` and commit the published assets along
+with any updated submodule reference. Only the Blender workflow needs
+`npm run generate:flat`.
 
 The 10m dataset determines preview membership. Each refresh removes obsolete
 preview entries and meshes. The generator matches settings by Natural Earth’s
@@ -73,7 +81,7 @@ Run `npm test` to exercise the generators with small fixtures.
 ## Regenerating the Blender inputs
 
 Run `npm run generate:flat` to write the outlines under `flatobj/<scale>/`.
-The original globe loads meshes from `3dobj/`. After exporting those separately
+The default globe loads meshes from `3dobj/`. After exporting those separately
 with Blender, run `npm run generate:metadata` to refresh resolution flags in
 `resources/countries.json`. This preserves colors, camera settings and the curated
 country list. This separate Blender workflow leaves the JavaScript preview alone.

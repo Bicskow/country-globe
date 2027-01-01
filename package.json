@@ -20,6 +20,7 @@
     "test": "node --test",
     "generate:flat": "node src/country-obj-generator.js",
     "generate:meshes": "node src/country-mesh-generator.js",
+    "publish:globe": "node src/publish-globe.js",
     "update:globe": "git submodule update --init --remote -- vendor/geojson-regions && npm run generate:meshes",
     "generate:metadata": "node src/country-json-generator.js",
     "clean": "del /F /Q dist\\*",
