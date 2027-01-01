@@ -1,46 +1,24 @@
-var fs = require('fs');
-var path = require('path');
-// In newer Node.js versions where process is already global this isn't necessary.
-var process = require("process");
+const fs = require('node:fs');
+const path = require('node:path');
 
-var foler = "./flatobj";
+const metadata = path.join('resources', 'countries.json');
+const countries = JSON.parse(fs.readFileSync(metadata, 'utf8'));
+let changed = false;
 
-let rawdata = fs.readFileSync('./countryData/countries.json');
-let countryData = JSON.parse(rawdata);
-//console.log(countryData);
-
-// Loop through all the files in the temp directory
-fs.readdir(foler, function (err, files) {
-  if (err) {
-    console.error("Could not list the directory.", err);
-    process.exit(1);
+// Keep the curated country list, coordinates, colors and zoom levels. Only
+// advertise meshes that Blender has exported and the globe can actually load.
+for (const resolution of ['10m', '50m', '110m']) {
+  const folder = path.join('3dobj', resolution);
+  const meshes = new Set(fs.readdirSync(folder).filter(file => file.endsWith('.obj')));
+  if (!meshes.size) throw new Error(`No meshes found in ${folder}`);
+  for (const country of Object.values(countries)) {
+    const available = meshes.has(country.fileName);
+    if (country[resolution] !== available) {
+      country[resolution] = available;
+      changed = true;
+    }
   }
-
-  var countries = new Object();
-  files.forEach(function (file, index) {
-    let key = file.replace(".obj", "");
-    countries[key] = new Object();
-    countries[key]["fileName"] = file;
-    let coor = getCoordinates(countryData, key);
-    countries[key]["lat"] = coor[0];
-    countries[key]["lng"] = coor[1];
-    countries[key]["zoom"] = 75;
-
-  });
-  //console.log(countries);
-  var myJSON = JSON.stringify(countries, null, 4);
-  //console.log(myJSON);
-  fs.writeFile('./resources/countries.json', myJSON, function(err, result) {
-    if(err) console.log('error', err);
-  });
-});
-
-
-function getCoordinates(countryData, country){
-  for(data of countryData){
-    if(country.toUpperCase() === data['name'].toUpperCase())
-      return data['latlng'];
-  }
-  console.log("NOT FOUND: " + country);
-  return ["?", "?"];
 }
+
+if (changed) fs.writeFileSync(metadata, JSON.stringify(countries, null, 4));
+console.log(changed ? 'Updated mesh availability' : 'Mesh availability is up to date');

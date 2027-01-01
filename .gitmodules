@@ -1,0 +1,4 @@
+[submodule "vendor/geojson-regions"]
+	path = vendor/geojson-regions
+	url = https://github.com/AshKyd/geojson-regions.git
+	shallow = true
